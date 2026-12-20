@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The Dirichlet Pólya inequality in sufficiently high dimension"
+  description: >-
+    For each 0 < c < 1, in all sufficiently large dimensions the inclusive
+    Dirichlet counting function of every open set of finite positive volume
+    is at most the Weyl term times 1 − cα, where α is the normalized loss
+    of free heat content at time d/(8E). The estimate holds at every
+    positive energy E. It implies the strict Dirichlet Pólya inequality for
+    every eigenvalue, with one dimension threshold for all sets and indices.
+  authors:
+    - Quanyu Tang
+    - Zuoqin Wang
+  responsible_maintainers:
+    - Quanyu Tang
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math.AP]
+  msc2020: ["35P15", "35J05"]
+
+sources:
+  - title: "The Dirichlet Pólya Inequality in Sufficiently High Dimension"
+    authors: [Quanyu Tang, Zuoqin Wang]
+    type: paper
+    relationship: formalizes
+    location: "Introduction, main theorem (thm:main) and strict Pólya corollary (cor:strict-polya)"
+    note: >-
+      The authors' manuscript supplies the mathematical statements
+      and the informal argument. The README states both results and describes
+      the formal proof. The manuscript is private. Readers cannot independently
+      verify the source attribution from this repository. The title, authors
+      and theorem labels identify the version supplied for formalization.
+
+related_formalizations:
+  - id: "HighDimPolya, privately supplied Lean development, revision 211"
+    relationship: builds-on
+    note: >-
+      The authors supplied this earlier development, which credits Doubao
+      for translating substantial parts of the proof. The present project
+      continues that source and contains the completed proofs. It needs
+      no private repository or unpublished dependency to build.
+  - id: "https://github.com/QuanyuTang/polya-dirichlet-simply-connected-formalization-Palomar-version"
+    relationship: other
+    note: >-
+      The planar project was a reference for the repository and verification
+      layout. Its planar theorem is not used in these proofs.
+
+status:
+  scope: >-
+    The two results below hold for arbitrary open sets of finite positive
+    volume, with no connectedness, boundedness or boundary regularity
+    condition. DirichletPolya.spectral_data also verifies attainment and
+    positivity of the variational levels, finiteness of the inclusive counts
+    and the strict bounds on the heat loss. Only the separate Comparator
+    statement file Challenge.lean has intentional proof holes, one for each
+    of the three compared declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: DirichletPolya.counting_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: DirichletPolya.strict_polya
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: [Doubao]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        The supplied preliminary project records Doubao's work translating
+        parts of the manuscript into Lean.
+    - method: agent
+      models: [Codex]
+      framework: "OpenAI Codex, Lean 4 and Mathlib"
+      tool_setup: >-
+        Codex continued the preliminary Lean development from the authors'
+        original informal proof. It completed missing estimates, joined the
+        proof steps, proved both results and the equivalence of the statement
+        with the operator spectrum, and prepared the verification files.
+  notes: >-
+    The original mathematical argument is due to Quanyu Tang and Zuoqin
+    Wang. AI systems generated substantial portions of the Lean code.
+
+fidelity:
+  divergences: >-
+    Both statements preserve the hypotheses, quantifiers and constants.
+    The public definition uses min–max on the graph closure of smooth
+    compactly supported real functions. The proof identifies each level
+    with the corresponding eigenvalue of the constructed Dirichlet operator,
+    with multiplicities. It also proves that the complex variational
+    formulation yields identical levels. The free heat content is written
+    as a Gaussian double integral and proved equal to the whole-space
+    heat semigroup pairing. The proof uses a layer integral for the
+    scalar normalization and a finite sequence of smooth cutoffs to
+    localize tests. The dimension thresholds are existential.
+
+review:
+  status: self-assessed
+  notes: >-
+    Codex compared the statements with the manuscript and checked the Lean
+    development and transitive axioms. No independent human review or
+    registry acceptance is claimed. The novelty of the results has not been
+    assessed and is unknown.

@@ -1,0 +1,62 @@
+/-
+Copyright (c) 2026 Quanyu Tang and Zuoqin Wang.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+
+public import HighDimPolya
+
+/-! The two manuscript results and the supporting facts about the min–max
+and counting definitions. All proofs use the Dirichlet operator constructed
+from the closed form. The statement-only Challenge is not imported. -/
+
+@[expose] public section
+noncomputable section
+namespace DirichletPolya
+open MeasureTheory
+open scoped ENNReal
+
+/-- For each fixed fraction c strictly between zero and one, the relative
+counting deficit is at least c times the normalized loss of free heat content.
+The same dimension threshold works for every domain and every positive energy. -/
+theorem counting_bound (c : ℝ) (hc : 0 < c) (hc' : c < 1) :
+    ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ Ω : Set (Space d),
+      IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ → ∀ E : ℝ, 0 < E →
+        (countingFunction Ω E : ℝ) ≤ (1 - c * alpha Ω E) * weyl Ω E := by
+  obtain ⟨D,hD⟩ := HighDimPolya.dirichlet_counting_bound c hc hc'
+  refine ⟨max D 1,fun d hd Ω ho hp hf E he => ?_⟩
+  have hd' : 0 < d := lt_of_lt_of_le Nat.zero_lt_one ((le_max_right D 1).trans hd)
+  rw [countingFunction_eq hd' ho hp hf]
+  exact hD d ((le_max_left D 1).trans hd) Ω ho hp hf E he
+
+/-- Strict Dirichlet Pólya inequality for all positive indices and all
+finite-volume open sets of positive volume in sufficiently high dimension. -/
+theorem strict_polya :
+    ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ Ω : Set (Space d),
+      IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ → ∀ j : ℕ, 1 ≤ j →
+        4 * Real.pi ^ 2 * ((j : ℝ) / (omega d * vol Ω)) ^ (2 / (d : ℝ)) < eigenvalue Ω j := by
+  obtain ⟨D,hD,h⟩ := HighDimPolya.strict_dirichlet_polya
+  refine ⟨D,fun d hd Ω ho hp hf j hj => ?_⟩
+  have he := eigenvalue_eq (hD.trans_le hd) ho hp hf (j-1)
+  rw [Nat.sub_add_cancel hj] at he
+  rw [he]
+  exact h d hd Ω ho hp hf j hj
+
+/-- In every positive dimension the min–max levels have actual positive
+minima, every bounded-above spectral interval contains finitely many indices,
+and the normalized free heat loss is strictly between zero and one. -/
+theorem spectral_data (d : ℕ) (hd : 0 < d) (Ω : Set (Space d))
+    (ho : IsOpen Ω) (hp : 0 < volume Ω) (hf : volume Ω < ⊤) :
+    (∀ j : ℕ, 1 ≤ j → 0 < eigenvalue Ω j ∧ IsLeast (trialLevels Ω j) (eigenvalue Ω j)) ∧
+    (∀ E : ℝ, {n : ℕ | eigenvalue Ω (n + 1) ≤ E}.Finite) ∧
+    (∀ E : ℝ, 0 < E → 0 < alpha Ω E ∧ alpha Ω E < 1) := by
+  refine ⟨?_,?_,fun _ he => HighDimPolya.heatDeficit_bounds hd ho.measurableSet hp hf he⟩
+  · rintro (_ | n) hj
+    · exact (Nat.not_succ_le_zero 0 hj).elim
+    rw [eigenvalue_eq hd ho hp hf,trialLevels_eq_Ici hd ho hp hf]
+    exact ⟨HighDimPolya.dirichletMode_energy_pos hd ho hf _,isLeast_Ici⟩
+  · intro E
+    rw [counted_indices hd ho hp hf]
+    exact Set.finite_Iio _
+
+end DirichletPolya
