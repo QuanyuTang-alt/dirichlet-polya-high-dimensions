@@ -1,6 +1,6 @@
 # The Dirichlet Pólya inequality in sufficiently high dimension
 
-**Authors** — Quanyu Tang and Zuoqin Wang
+**Paper authors — Quanyu Tang and Zuoqin Wang**
 
 Codex formalized the authors’ original mathematical proof in Lean 4, continuing
 an earlier Lean development by Doubao. The repository contains the statements,
@@ -13,81 +13,111 @@ proofs and verification tools. The authors’ manuscript is not distributed here
 
 ## Results
 
-Let Ω be an open subset of ℝ<sup>d</sup> with volume 0 &lt; V = |Ω| &lt; ∞.
-Write ω<sub>d</sub> for the volume of the Euclidean unit ball and H<sub>D</sub>
-for the Dirichlet Laplacian on Ω. List its eigenvalues in nondecreasing order,
-starting at j = 1 and repeating each according to its multiplicity.
+Let $`\Omega\subset\mathbb{R}^d`$ be an open set of volume $`0\lt V=|\Omega|\lt\infty`$.
+Write $`\omega_d=|B(0,1)|`$ for the volume of the unit ball. The set may be
+unbounded or disconnected, and its boundary may be irregular.
 
-The question is whether the Weyl term bounds the eigenvalue count at **every
-positive energy**, including low energies. In sufficiently high dimension
-we prove a quantitative gap controlled by the loss of free heat from Ω.
-The result allows unbounded and disconnected sets with arbitrary boundary.
+Let $`H_D`$ be the Dirichlet Laplacian associated with the quadratic form
+$`\int_\Omega |\nabla u|^2`$ on $`H^1_0(\Omega)`$. We list its eigenvalues
+**with multiplicity**, starting at index one.
 
-### Counting bound
+```math
+0 \lt \lambda_1(H_D) \le \lambda_2(H_D) \le \cdots
+```
 
-For every 0 &lt; c &lt; 1 there is an integer d<sub>0</sub>(c) such that for every
-d ≥ d<sub>0</sub>(c), every such Ω and every E &gt; 0,
+### Theorem 1 · Quantitative counting bound
 
-<p align="center"><strong><i>N</i>(<i>E</i>) ≤ (1 − <i>c</i>α<sub><i>E</i></sub>) <i>W</i>(<i>E</i>).</strong></p>
+At energy $`E\gt 0`$, the count **includes** all eigenvalues equal to $`E`$.
 
-The dimension threshold depends only on c. The [Lean proof of the counting
-bound](Solution.lean#L22-L30) is `DirichletPolya.counting_bound`.
+```math
+N(E)=\#\{j\ge 1 : \lambda_j(H_D)\le E\}.
+```
 
-The **count** includes the full eigenspace at E. The **Weyl term** uses the volume of the unit ball.
+The Weyl term is
 
-<p align="center"><i>N</i>(<i>E</i>) = #{<i>j</i> ≥ 1 ∣ λ<sub><i>j</i></sub>(<i>H</i><sub>D</sub>) ≤ <i>E</i>}</p>
+```math
+W(E)=\frac{V\omega_d}{(2\pi)^d}\,E^{d/2}.
+```
 
-<p align="center"><i>W</i>(<i>E</i>) = <i>V</i> ω<sub><i>d</i></sub> E<sup><i>d</i>/2</sup> / (2π)<sup><i>d</i></sup></p>
+Let $`\chi=\mathbf{1}_\Omega`$ and $`t=d/(8E)`$. The fraction of heat lost
+from the set under the **whole-space** heat flow is
 
-For the **free heat loss**, set t = d/(8E). Let T<sub>t</sub> denote the heat
-semigroup on the whole of ℝ<sup>d</sup>, and let 1<sub>Ω</sub> be the
-indicator of Ω. The normalized heat loss is
+```math
+\alpha_E=1-\frac{\langle\chi,e^{t\Delta}\chi\rangle_{L^2(\mathbb{R}^d)}}{V}.
+```
 
-<p align="center">α<sub><i>E</i></sub> = 1 − ⟨1<sub>Ω</sub>, <i>T</i><sub><i>t</i></sub> 1<sub>Ω</sub>⟩ / <i>V</i>.</p>
+For every $`0\lt c\lt 1`$ there is an integer $`d_0(c)`$ such that for every
+$`d\ge d_0(c)`$, every such open set and every $`E\gt 0`$,
 
-Equivalently, using the free Gaussian kernel,
+```math
+N(E)\le (1-c\alpha_E)\,W(E).
+```
 
-<p align="center"><i>G</i><sub><i>t</i></sub>(<i>z</i>) = (4π<i>t</i>)<sup>−<i>d</i>/2</sup> exp(−‖<i>z</i>‖² / (4<i>t</i>)),</p>
+The threshold depends only on $`c`$. The bound holds at every positive
+energy, including the first eigenvalue. The heat loss satisfies
+$`0\lt\alpha_E\lt 1`$, so the count is strictly below the Weyl term.
 
-<p align="center">α<sub><i>E</i></sub> = 1 − (1/<i>V</i>) ∫<sub>Ω</sub> ∫<sub>Ω</sub> <i>G</i><sub><i>t</i></sub>(<i>x</i> − <i>y</i>) d<i>y</i> d<i>x</i>.</p>
+### Corollary 2 · Strict Dirichlet Pólya inequality
 
-### Strict Pólya inequality
+There is an integer $`d_{\ast}`$ such that for every $`d\ge d_{\ast}`$,
+every such open set and every integer $`j\ge 1`$,
 
-There is an integer d<sub>∗</sub> such that for every d ≥ d<sub>∗</sub>,
-every such Ω and every integer j ≥ 1,
+```math
+\lambda_j(H_D) \gt 4\pi^2 \left(\frac{j}{\omega_d V}\right)^{2/d}.
+```
 
-<p align="center"><strong>λ<sub><i>j</i></sub>(<i>H</i><sub>D</sub>) &gt; 4π² (<i>j</i> / (ω<sub><i>d</i></sub> <i>V</i>))<sup>2/<i>d</i></sup>.</strong></p>
+Take $`c=1/2`$ in Theorem 1 and let $`E_j`$ be the right-hand side above.
+Then $`W(E_j)=j`$ and $`\alpha_{E_j}\gt 0`$, so $`N(E_j)\lt j`$. Since the count
+includes equality, $`\lambda_j(H_D)\gt E_j`$ even at a repeated eigenvalue.
+One threshold works for every set and every index.
 
-Take c = 1/2 and let E<sub>j</sub> denote the right-hand side. Then
-W(E<sub>j</sub>) = j. The heat loss at this energy is strictly positive,
-so the counting bound gives N(E<sub>j</sub>) &lt; j. Since the count includes
-equality, the j-th eigenvalue must be strictly greater than E<sub>j</sub>.
+## What is checked
 
-The [Lean proof of the corollary](Solution.lean#L34-L43) is
-`DirichletPolya.strict_polya`. Both dimension thresholds are existential.
-The proof does not supply numerical values.
+| Manuscript | Declaration in `Solution.lean` | Proof |
+| --- | --- | --- |
+| Theorem 1, `thm:main` | [`DirichletPolya.counting_bound`](Solution.lean#L22-L30) | [Uniform dimension bound and scaling](HighDimPolya/HighDimension.lean) |
+| Corollary 2, `cor:strict-polya` | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
+| Spectral and heat conventions | [`DirichletPolya.spectral_data`](Solution.lean#L48-L60) | [Attainment and finite counts](HighDimPolya/StatementBridge.lean) |
 
-## What the Lean statements mean
+The [Challenge](Challenge.lean) imports only Mathlib. It realizes
+$`H^1_0(\Omega)`$ as the closure of zero-extended smooth compactly supported
+functions together with their first derivatives in a product of real
+$`L^2`$ spaces. The [operator construction](HighDimPolya/Forms/Dirichlet.lean)
+gives a self-adjoint Dirichlet Laplacian with compact resolvent. The
+[min–max levels](HighDimPolya/StatementBridge.lean) are attained and positive.
+Each eigenvalue occurs as many times as the
+[dimension of its eigenspace](HighDimPolya/Forms/Spectrum.lean#L454-L463).
+[Complexification](HighDimPolya/Complexification.lean) gives the same levels
+and counted indices using complex-valued functions and complex dimensions.
 
-The [statement file](Challenge.lean) imports only Mathlib. It realizes
-H¹₀(Ω) by taking the closure of the zero-extended smooth compactly supported
-functions together with their first derivatives in a product of real L²
-spaces. The eigenvalues are the min–max levels of the Dirichlet form.
+The Challenge computes the heat loss with the free Gaussian kernel
 
-- **Spectrum.** The proof constructs the [self-adjoint Dirichlet operator](HighDimPolya/Forms/Dirichlet.lean)
-  with compact resolvent and [identifies](HighDimPolya/StatementBridge.lean)
-  the levels and counts with its spectrum. Each [eigenvalue occurs as many times](HighDimPolya/Forms/Spectrum.lean#L454-L463)
-  as the dimension of its eigenspace.
-  [Complexification](HighDimPolya/Complexification.lean) gives the same levels
-  and counted indices for complex-valued functions and complex dimensions.
-- **Heat.** The [free heat semigroup](HighDimPolya/FreeHeat.lean) is a strongly
-  continuous contraction semigroup whose right derivative at zero on Schwartz
-  functions is the Euclidean Laplacian. The proof identifies the Gaussian
-  integral with the [whole-space pairing](HighDimPolya/FreeHeat.lean#L296-L307) at t = d/(8E).
-- **Attainment and finiteness.** In every positive dimension,
-  [`DirichletPolya.spectral_data`](Solution.lean#L48-L60) proves that each
-  min–max level for j ≥ 1 is attained and positive, the set of counted
-  indices is finite for every real E, and 0 &lt; α<sub>E</sub> &lt; 1 for E &gt; 0.
+```math
+G_t(z)=\frac{1}{(4\pi t)^{d/2}}\exp\!\left(-\frac{|z|^2}{4t}\right).
+```
+
+The [heat pairing identity](HighDimPolya/FreeHeat.lean#L296-L307) shows
+that the loss in Theorem 1 has the equivalent integral formula
+
+```math
+\alpha_E=1-\frac{1}{V}\int_\Omega\int_\Omega G_t(x-y)\,dy\,dx.
+```
+
+In every positive dimension, `spectral_data` proves finiteness of the
+count for every real $`E`$ and both strict bounds on the heat loss for
+$`E\gt 0`$. The exponents $`d/2`$ and $`2/d`$ use real division, including in
+odd dimensions.
+
+## Mathematical context
+
+The [classical Pólya problem](https://doi.org/10.1112/plms/s3-11.1.419)
+asks whether the leading term of Weyl’s law bounds the spectrum at every
+index. For example, the Dirichlet inequality is known for
+[Euclidean balls](https://doi.org/10.1007/s00222-023-01198-1).
+Here the dimension must be sufficiently large, but the shape is arbitrary.
+Theorem 1 also quantifies the gap using the heat lost by the particular
+set at the energy in question. Neither result gives a numerical dimension
+threshold or settles the inequality in all dimensions.
 
 ## Verification
 
