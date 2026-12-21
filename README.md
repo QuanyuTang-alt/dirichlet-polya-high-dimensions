@@ -13,74 +13,81 @@ proofs and verification tools. The authors’ manuscript is not distributed here
 
 ## Results
 
-Let $\Omega \subset \mathbb R^d$ be open, with $0 < V = |\Omega| < \infty$.
-Write $\omega_d$ for the volume of the Euclidean unit ball and $H_D$ for the
-Dirichlet Laplacian on $\Omega$. List the eigenvalues in nondecreasing order,
-starting at $j=1$ and repeating each according to its multiplicity. Put
+Let Ω be an open subset of ℝ<sup>d</sup> with volume 0 &lt; V = |Ω| &lt; ∞.
+Write ω<sub>d</sub> for the volume of the Euclidean unit ball and H<sub>D</sub>
+for the Dirichlet Laplacian on Ω. List its eigenvalues in nondecreasing order,
+starting at j = 1 and repeating each according to its multiplicity.
 
-$$
-N(E)=\#\{j\ge 1 : \lambda_j(H_D)\le E\},\qquad
-W(E)=\frac{V\omega_d E^{d/2}}{(2\pi)^d}.
-$$
+The question is whether the Weyl term bounds the eigenvalue count at **every
+positive energy**, including low energies. In sufficiently high dimension
+we prove a quantitative gap controlled by the loss of free heat from Ω.
+The result allows unbounded and disconnected sets with arbitrary boundary.
 
-At time $t=d/(8E)$, the normalized loss of **free** heat content is
+### Counting bound
 
-$$
-\alpha_E=1-\frac{1}{V}\int_\Omega\int_\Omega
-  (4\pi t)^{-d/2}\exp\!\left(-\frac{\lVert x-y\rVert^2}{4t}\right)\,dy\,dx.
-$$
+For every 0 &lt; c &lt; 1 there is an integer d<sub>0</sub>(c) such that for every
+d ≥ d<sub>0</sub>(c), every such Ω and every E &gt; 0,
 
-### Main theorem · `DirichletPolya.counting_bound`
+<p align="center"><strong><i>N</i>(<i>E</i>) ≤ (1 − <i>c</i>α<sub><i>E</i></sub>) <i>W</i>(<i>E</i>).</strong></p>
 
-For every $0<c<1$ there exists an integer $d_0(c)$ such that for every
-$d\ge d_0(c)$, every such $\Omega$ and every $E>0$,
+The dimension threshold depends only on c. The [Lean proof of the counting
+bound](Solution.lean#L22-L30) is `DirichletPolya.counting_bound`.
 
-$$
-N(E)\le (1-c\alpha_E)W(E).
-$$
+The **count** includes the full eigenspace at E. The **Weyl term** uses the volume of the unit ball.
 
-The count includes the entire eigenspace at $E$. The same dimension threshold
-works for all domains and all positive energies.
+<p align="center"><i>N</i>(<i>E</i>) = #{<i>j</i> ≥ 1 ∣ λ<sub><i>j</i></sub>(<i>H</i><sub>D</sub>) ≤ <i>E</i>}</p>
 
-### Strict Pólya inequality · `DirichletPolya.strict_polya`
+<p align="center"><i>W</i>(<i>E</i>) = <i>V</i> ω<sub><i>d</i></sub> E<sup><i>d</i>/2</sup> / (2π)<sup><i>d</i></sup></p>
 
-There exists an integer $d_{\ast}$ such that for all $d\ge d_{\ast}$, every such
-$\Omega$ and every $j\ge 1$,
+For the **free heat loss**, set t = d/(8E). Let T<sub>t</sub> denote the heat
+semigroup on the whole of ℝ<sup>d</sup>, and let 1<sub>Ω</sub> be the
+indicator of Ω. The normalized heat loss is
 
-$$
-\lambda_j(H_D)>4\pi^2\left(\frac{j}{\omega_d V}\right)^{2/d}.
-$$
+<p align="center">α<sub><i>E</i></sub> = 1 − ⟨1<sub>Ω</sub>, <i>T</i><sub><i>t</i></sub> 1<sub>Ω</sub>⟩ / <i>V</i>.</p>
 
-Indeed, take $c=1/2$ and let $E_j$ denote the right-hand side. Then
-$W(E_j)=j$ and $\alpha_{E_j}>0$, so the main theorem gives $N(E_j)<j$.
-The inclusive count is what makes the resulting inequality strict.
+Equivalently, using the free Gaussian kernel,
 
-Neither result assumes boundedness, connectedness or regularity of the
-boundary. The proof establishes existence of the thresholds and gives no
-numerical value for them.
+<p align="center"><i>G</i><sub><i>t</i></sub>(<i>z</i>) = (4π<i>t</i>)<sup>−<i>d</i>/2</sup> exp(−‖<i>z</i>‖² / (4<i>t</i>)),</p>
+
+<p align="center">α<sub><i>E</i></sub> = 1 − (1/<i>V</i>) ∫<sub>Ω</sub> ∫<sub>Ω</sub> <i>G</i><sub><i>t</i></sub>(<i>x</i> − <i>y</i>) d<i>y</i> d<i>x</i>.</p>
+
+### Strict Pólya inequality
+
+There is an integer d<sub>∗</sub> such that for every d ≥ d<sub>∗</sub>,
+every such Ω and every integer j ≥ 1,
+
+<p align="center"><strong>λ<sub><i>j</i></sub>(<i>H</i><sub>D</sub>) &gt; 4π² (<i>j</i> / (ω<sub><i>d</i></sub> <i>V</i>))<sup>2/<i>d</i></sup>.</strong></p>
+
+Take c = 1/2 and let E<sub>j</sub> denote the right-hand side. Then
+W(E<sub>j</sub>) = j. The heat loss at this energy is strictly positive,
+so the counting bound gives N(E<sub>j</sub>) &lt; j. Since the count includes
+equality, the j-th eigenvalue must be strictly greater than E<sub>j</sub>.
+
+The [Lean proof of the corollary](Solution.lean#L34-L43) is
+`DirichletPolya.strict_polya`. Both dimension thresholds are existential.
+The proof does not supply numerical values.
 
 ## What the Lean statements mean
 
-The short [statement file](Challenge.lean) uses only Mathlib. It defines
-$H^1_0(\Omega)$ by closing the graph of smooth compactly supported functions
-and their first derivatives in a product of real $L^2$ spaces. The eigenvalues
-are the min–max levels of this form. The proof constructs the
-[self-adjoint Dirichlet operator](HighDimPolya/Forms/Dirichlet.lean) with
-compact resolvent, then [identifies](HighDimPolya/StatementBridge.lean) these
-levels and counts with the operator spectrum, including multiplicities.
-The [complexification proof](HighDimPolya/Complexification.lean) also shows
-that complex-valued trial functions and complex dimensions give exactly the
-same levels and counted indices.
+The [statement file](Challenge.lean) imports only Mathlib. It realizes
+H¹₀(Ω) by taking the closure of the zero-extended smooth compactly supported
+functions together with their first derivatives in a product of real L²
+spaces. The eigenvalues are the min–max levels of the Dirichlet form.
 
-The [heat semigroup proof](HighDimPolya/FreeHeat.lean) identifies the
-Gaussian integral with $\langle 1_\Omega,e^{t\Delta_{\mathbb R^d}}1_\Omega\rangle$
-at exactly $t=d/(8E)$. It constructs a strongly continuous contraction
-semigroup on the whole space and shows that its right derivative at zero
-on Schwartz functions is the Euclidean Laplacian.
-
-The supporting theorem `DirichletPolya.spectral_data` proves in **every positive
-dimension** that the prescribed min–max levels are attained and positive, that
-each count is finite, and that $0<\alpha_E<1$ for $E>0$.
+- **Spectrum.** The proof constructs the [self-adjoint Dirichlet operator](HighDimPolya/Forms/Dirichlet.lean)
+  with compact resolvent and [identifies](HighDimPolya/StatementBridge.lean)
+  the levels and counts with its spectrum. Each [eigenvalue occurs as many times](HighDimPolya/Forms/Spectrum.lean#L454-L463)
+  as the dimension of its eigenspace.
+  [Complexification](HighDimPolya/Complexification.lean) gives the same levels
+  and counted indices for complex-valued functions and complex dimensions.
+- **Heat.** The [free heat semigroup](HighDimPolya/FreeHeat.lean) is a strongly
+  continuous contraction semigroup whose right derivative at zero on Schwartz
+  functions is the Euclidean Laplacian. The proof identifies the Gaussian
+  integral with the [whole-space pairing](HighDimPolya/FreeHeat.lean#L296-L307) at t = d/(8E).
+- **Attainment and finiteness.** In every positive dimension,
+  [`DirichletPolya.spectral_data`](Solution.lean#L48-L60) proves that each
+  min–max level for j ≥ 1 is attained and positive, the set of counted
+  indices is finite for every real E, and 0 &lt; α<sub>E</sub> &lt; 1 for E &gt; 0.
 
 ## Verification
 
@@ -109,8 +116,9 @@ proof, audits the axioms and runs the comparison. The
 source layout, dependency pins and correspondence of the statements.
 
 See the [verification guide](docs/Verification.md) for details and the files
-used by [Palomar](https://submit.palomar-registry.org/). The review status in
-[formalization.yaml](formalization.yaml) is self-assessed.
+used by [Palomar](https://submit.palomar-registry.org/). The private manuscript is identified in [formalization.yaml](formalization.yaml).
+The source attribution cannot be checked from this repository alone. The review
+status is self-assessed. No independent human review or claim of novelty is implied.
 
 The code is licensed under [Apache 2.0](LICENSE). Citation details are in
 [CITATION.cff](CITATION.cff).
