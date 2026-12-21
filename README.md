@@ -2,9 +2,9 @@
 
 **Paper authors — Quanyu Tang and Zuoqin Wang**
 
-Codex formalized the authors’ original mathematical proof in Lean 4, continuing
-an earlier Lean development by Doubao. The repository contains the statements,
-proofs and verification tools. The authors’ manuscript is not distributed here.
+Codex completed the Lean 4 formalization based on the authors’ original
+informal proof. The repository contains the statements, proofs and
+verification tools. The authors’ manuscript is not distributed here.
 
 [Theorems](Solution.lean) · [Definitions](HighDimPolya/Statement.lean) ·
 [Proof guide](docs/Proof.md) · [Verification](#verification) ·
