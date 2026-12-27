@@ -31,7 +31,7 @@ theorem normalized_C3_polynomial {ψ h u v : ℝ → ℝ}
     (hu : ∀ x, HasDerivAt u (v x) x) (hv : Continuous v)
     (hψ0 : ψ 0 = 0) (hh0 : h 0 = 0) (hu0 : u 0 = 0)
     {R ε : ℝ} (hR : 0 ≤ R) (hε : 0 < ε) :
-    ∃ p : ℝ[X], p.eval 0 = 0 ∧ ∀ x ∈ Icc 0 R,
+    ∃ p : ℝ[X], p.eval 0 = 0 ∧ p.derivative.eval 0 = 0 ∧ ∀ x ∈ Icc 0 R,
       |p.eval x - ψ x| ≤ ε * R ^ 2 * x ∧
       |p.derivative.eval x - h x| ≤ ε * R ^ 2 ∧
       |p.derivative.derivative.eval x - u x| ≤ ε * R ∧
@@ -51,7 +51,7 @@ theorem normalized_C3_polynomial {ψ h u v : ℝ → ℝ}
     apply (scalar_normalized_value_error r hh hc hh0 hr0 hz hx hu').trans
     rw [abs_of_nonneg hx.1, sq, ← mul_assoc]
     exact mul_le_mul_of_nonneg_left hx.2 (by positivity)
-  refine ⟨p, hp0, fun x hx => ⟨?_, hh' x hx, ?_, ?_, ?_⟩⟩
+  refine ⟨p, hp0, by rw [hp, hr0], fun x hx => ⟨?_, hh' x hx, ?_, ?_, ?_⟩⟩
   · simpa [abs_of_nonneg hx.1] using scalar_normalized_value_error p hψ hc' hψ0 hp0 hz hx hh'
   · rw [hp]
     exact hu' x hx
@@ -169,7 +169,7 @@ theorem smooth_trace_dilation {d : ℕ} (hd : 0 < (d : ℝ)) (hΛ : 1 ≤ scale 
       Summable (a s) ∧ Summable (fun i => ψ (a s i)) ∧ (∀ i, a s i ∈ Icc 0 R))
     (hfree : ∀ p : ℝ[X], p.eval 0 = 0 → timeFactor d t ^ ((d : ℝ) / 2) *
       (∫ x, p.eval (g t x) ∂μ) = ∫ x, p.eval (g 0 x) ∂μ)
-    (hpoly : ∀ (p : ℝ[X]) (L : ℝ), p.eval 0 = 0 →
+    (hpoly : ∀ (p : ℝ[X]) (L : ℝ), p.eval 0 = 0 → p.derivative.eval 0 = 0 →
       (∀ x ∈ Icc 0 R, |(Polynomial.X * p).derivative.derivative.derivative.eval x| ≤ L) →
       ∀ s : ℝ, |s| ≤ 8 * Real.log (scale d) → ∃ T' : ℝ,
         HasDerivAt (fun z => ∑' i, p.eval (a z i)) T' s ∧
@@ -185,7 +185,7 @@ theorem smooth_trace_dilation {d : ℕ} (hd : 0 < (d : ℝ)) (hΛ : 1 ≤ scale 
         (𝓝[>] 0) (𝓝 ((∫ x, ψ (g s x) ∂μ) - ∑' i, ψ (a s i))) := by
     obtain ⟨hg, hgψ, hgr, ha, haψ, har⟩ := hdata s hs'
     exact trace_defect_tendsto (P := P) hg hgψ hgr ha haψ har
-      (fun ε hε y hy => ((hP ε hε).2 y hy).1)
+      (fun ε hε y hy => ((hP ε hε).2.2 y hy).1)
   let L := fun ε : ℝ => 4 * ε * R + (3 + scale d) * N
   have hL : Tendsto L (𝓝[>] 0) (𝓝 ((3 + scale d) * N)) := by
     have hz : Tendsto (fun ε : ℝ => ε) (𝓝[>] 0) (𝓝 0) :=
@@ -199,8 +199,8 @@ theorem smooth_trace_dilation {d : ℕ} (hd : 0 < (d : ℝ)) (hΛ : 1 ≤ scale 
       (3 * u x + x * v x) 0
     rw [sub_zero, sub_zero] at hb
     apply hb.trans
-    exact add_le_add (((hP ε hε).2 x hx).2.2.2.2) (weighted_primitive_third_bound hΛ hN hU hV hs x)
+    exact add_le_add (((hP ε hε).2.2 x hx).2.2.2.2) (weighted_primitive_third_bound hΛ hN hU hV hs x)
   exact polynomial_dilation (G := fun z => ∫ x, (P ε).eval (g z x) ∂μ) hd ht hct
-    (hpoly _ _ (hP ε hε).1 hL') (hfree _ (hP ε hε).1)
+    (hpoly _ _ (hP ε hε).1 (hP ε hε).2.1 hL') (hfree _ (hP ε hε).1)
 
 end HighDimPolya.Quantitative

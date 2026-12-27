@@ -2,8 +2,8 @@ module
 
 public import HighDimPolya.Complexification
 public import HighDimPolya.FreeHeat
-public import HighDimPolya.Quantitative.Frame
-public import HighDimPolya.Quantitative.Reduction
-public import HighDimPolya.Quantitative.SpectralTrapezoid
-public import HighDimPolya.Quantitative.TraceDilation
-public import HighDimPolya.Quantitative.TrialCount
+public import HighDimPolya.Quantitative.EnvelopeMultiplier
+public import HighDimPolya.Quantitative.HeatLoss
+public import HighDimPolya.Quantitative.RotationFrame
+public import HighDimPolya.Quantitative.RoundedPlane
+public import HighDimPolya.Quantitative.VariationReduction

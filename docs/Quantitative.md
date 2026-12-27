@@ -34,28 +34,57 @@ $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
 * [ConvexRadial](../HighDimPolya/Quantitative/ConvexRadial.lean) bounds
   the loss from replacing the square by the smoothed triangular test.
   The error is at most a universal constant times $`\Lambda^{-1/2}H`$.
-* [Frame](../HighDimPolya/Quantitative/Frame.lean) selects coordinates by
-  cyclic averaging of the Fourier heat loss. [TrialCount](../HighDimPolya/Quantitative/TrialCount.lean)
-  proves the variational comparisons under the tangent and superlevel
-  bounds on a trial symbol.
+* [TrialSymbol](../HighDimPolya/Quantitative/TrialSymbol.lean) and
+  [TrialAverage](../HighDimPolya/Quantitative/TrialAverage.lean) prove
+  both variational comparisons for the shifted trial symbol.
+  [ErrorIntegral](../HighDimPolya/Quantitative/ErrorIntegral.lean) proves
+  integrability of the actual count error under the random translations.
+* [CoordinateLimit](../HighDimPolya/Quantitative/CoordinateLimit.lean)
+  proves the polynomial trace estimate and the dilation estimate
+  (`polynomial_dilation16` and `dilation16`). The proof uses the
+  [coordinate commutator estimates](../HighDimPolya/Quantitative/CoordinateHS.lean),
+  [differentiation in the Hilbert–Schmidt norm](../HighDimPolya/Quantitative/L2Differentiation.lean),
+  [cyclicity](../HighDimPolya/Quantitative/CyclicDilation.lean) and
+  [polynomial approximation](../HighDimPolya/Quantitative/DilationBridge.lean).
 
-## Remaining estimates
+## Remaining estimate
 
-The proof of [`deficit_of_localization_and_dilation`](../HighDimPolya/Quantitative/Reduction.lean)
-reduces the desired result to two estimates for the actual compressions.
-It includes the change from normalized energy to arbitrary positive energy.
-Both estimates are explicit hypotheses of this reduction.
+[`deficit_of_variation`](../HighDimPolya/Quantitative/VariationReduction.lean)
+proves the full implication from one remaining bound,
+[`VariationEstimate A k`](../HighDimPolya/Quantitative/Variation.lean).
+It includes rescaling from normalized energy to arbitrary positive energy.
+A proof of the bound for some fixed $A$ and $k$ is still needed.
 
-1. **Localization.** The trial count must be controlled uniformly at
-   neighboring levels. The required error is a constant times
-   $`(1+\log d)^k\Lambda^{25}\rho H`$ for some fixed natural number
-   $`k`$, where $`\rho=1/\lceil d^{1/16}\rceil`$.
-2. **Dilation.** The difference between the rescaled and unscaled trace
-   deficits must be bounded by a constant times
-   $`\Lambda^{30}d^{-1/2}\rho^{-3}H`$.
-   [SpectralTrapezoid](../HighDimPolya/Quantitative/SpectralTrapezoid.lean)
-   and [TraceDilation](../HighDimPolya/Quantitative/TraceDilation.lean)
-   give intermediate trace estimates and approximation arguments.
+In this bound $\rho=1/\lceil d^{1/16}\rceil$ and
+$L=\lceil (\log d)^2\rceil$. For a frame satisfying the Fourier heat
+loss inequality from [Frame](../HighDimPolya/Quantitative/Frame.lean), the
+expected difference of the two trial count errors at levels at distance
+at most $\rho$ must satisfy
 
-The repository's proof audit checks these implications with their stated
-hypotheses. Its success alone does not establish the two estimates.
+```math
+\left|\mathbb{E}\left[\operatorname{Err}(Q,f(t))-\operatorname{Err}(Q,y)\right]\right|
+\le A(1+\log d)^k\Lambda^{25}\rho H.
+```
+
+Several parts of this estimate have proofs.
+
+* [EnvelopeMass](../HighDimPolya/Quantitative/EnvelopeMass.lean) and
+  [EnvelopeOverlap](../HighDimPolya/Quantitative/EnvelopeOverlap.lean)
+  control directional moments, exceptional sets and translated overlaps.
+* [RotationFrame](../HighDimPolya/Quantitative/RotationFrame.lean)
+  constructs the finite rotation system and proves cancellation of the
+  free counts.
+* [Subdivision](../HighDimPolya/Quantitative/Subdivision.lean) proves
+  the distributional identity for the independent residual variables.
+  [RoundedPlane](../HighDimPolya/Quantitative/RoundedPlane.lean)
+  proves the weighted probability bound at scale $n$ with decay
+  $2^{-16n}$ and almost sure success for nonzero projected differences.
+  The test uses the sum of the two planar $\ell^1$ norms, which
+  strengthens the area requirement.
+* [HeatLoss](../HighDimPolya/Quantitative/HeatLoss.lean) bounds the
+  spatial cost of Gaussian smoothing in terms of the Fourier heat loss.
+
+The index comparison, resolvent averaging and trace estimates still
+need to be combined into a proof of the stated variation bound.
+A successful build or axiom audit of the implication does not establish
+its hypothesis.
