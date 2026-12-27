@@ -114,11 +114,31 @@ Several parts of this estimate have proofs.
   [TurnParameters](../HighDimPolya/Quantitative/TurnParameters.lean)
   bounds the trace cost of the small term.
 
+## From row averages to the counting bound
+
 [RotationVariation](../HighDimPolya/Quantitative/RotationVariation.lean)
-reduces the remaining estimate to two bounds on actual averages.
-`IndividualEstimate16` concerns the variation of the error in one row.
-`CostEstimate16` bounds the expected absolute change of the spectral
-index under rotation. The theorem
-[`deficit_of_individual_and_cost`](../HighDimPolya/Quantitative/AveragedReduction.lean)
-gives the stated exponent and quantifiers assuming these two bounds.
-Both bounds still need proofs.
+reduces the variation estimate to two bounds on actual averages.
+[IndividualBound](../HighDimPolya/Quantitative/IndividualBound.lean)
+proves the first, `individualEstimate16`, with logarithmic power 10.
+It controls the variation of the count error in one row.
+
+The remaining bound, `CostEstimate16`, controls the expected absolute
+change of the spectral index under rotation.
+[`deficit_of_rotation_cost`](../HighDimPolya/Quantitative/IndexReduction.lean)
+deduces the full statement of Theorem 1 from this bound.
+
+* [GridExpansion](../HighDimPolya/Quantitative/GridExpansion.lean)
+  proves that the double sum over pairs of cutoffs converges on all
+  matrix elements almost surely. This is the convergence used by the
+  variational estimate.
+* [GridTrace](../HighDimPolya/Quantitative/GridTrace.lean) constructs
+  a common positive majorant and bounds its weighted trace.
+  [PencilBound](../HighDimPolya/Quantitative/PencilBound.lean)
+  proves the localized index estimate with multiplication weights.
+* [LineAverage](../HighDimPolya/Quantitative/LineAverage.lean) proves
+  the bound for the two-coordinate integral from complex continuation
+  along a chosen direction. [SignedLocal](../HighDimPolya/Quantitative/SignedLocal.lean)
+  identifies the difference of signed resolvents with the local graph factor.
+
+Applying the two types of resolvent averages to the actual operators and
+bounding their sum are still required to prove the rotation cost estimate.
