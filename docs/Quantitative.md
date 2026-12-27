@@ -17,7 +17,7 @@ strict inequality.
 ## What the quantitative proof establishes
 
 Throughout the [quantitative modules](../HighDimPolya/Quantitative),
-$`p=d/2`$` is the normalized energy. Here `$`H=\alpha_p W(p)`$ and
+$`p=d/2`$ is the normalized energy. Here $`H=\alpha_p W(p)`$ and
 $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
 
 * [Profile](../HighDimPolya/Quantitative/Profile.lean) proves the shape
@@ -26,7 +26,7 @@ $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
   proves the trace formula for test functions supported away from zero,
   using the inclusive count of the compact compression.
 * [GaussianOverlap](../HighDimPolya/Quantitative/GaussianOverlap.lean)
-  proves $`R(a)\le J e^{-a}`$` for `$`p\ge 2`$` and `$`a\ge0`$.
+  proves $`R(a)\le J e^{-a}`$ for $`p\ge 2`$ and $`a\ge0`$.
   [SquareTrace](../HighDimPolya/Quantitative/SquareTrace.lean) turns this
   into a lower bound of $`JH`$ for the difference of the square traces.
   [SquareMoment](../HighDimPolya/Quantitative/SquareMoment.lean) proves
@@ -105,8 +105,20 @@ Several parts of this estimate have proofs.
   The regularized counts converge at the threshold with the correct
   inclusive convention.
 
-The remaining work includes proving the continuation bounds for the
-particular trial multipliers, constructing a common trace-class majorant,
-and applying the index estimate and averaging to the localized operators.
-A successful build or axiom audit of the implications does not establish
-the variation bound.
+* [SliceTrace](../HighDimPolya/Quantitative/SliceTrace.lean)
+  controls the average squared Hilbert–Schmidt norm of the localized
+  operators. [PartitionAE](../HighDimPolya/Quantitative/PartitionAE.lean)
+  proves almost sure coverage of the active kernel.
+* [TurnSplit](../HighDimPolya/Quantitative/TurnSplit.lean) splits the
+  compressed perturbation into a small term and a remainder.
+  [TurnParameters](../HighDimPolya/Quantitative/TurnParameters.lean)
+  bounds the trace cost of the small term.
+
+[RotationVariation](../HighDimPolya/Quantitative/RotationVariation.lean)
+reduces the remaining estimate to two bounds on actual averages.
+`IndividualEstimate16` concerns the variation of the error in one row.
+`CostEstimate16` bounds the expected absolute change of the spectral
+index under rotation. The theorem
+[`deficit_of_individual_and_cost`](../HighDimPolya/Quantitative/AveragedReduction.lean)
+gives the stated exponent and quantifiers assuming these two bounds.
+Both bounds still need proofs.

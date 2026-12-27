@@ -2,9 +2,10 @@ module
 
 public import HighDimPolya.Complexification
 public import HighDimPolya.FreeHeat
+public import HighDimPolya.Quantitative.AveragedReduction
+public import HighDimPolya.Quantitative.CellFourier
+public import HighDimPolya.Quantitative.ComplexProfile
 public import HighDimPolya.Quantitative.IndexEstimate
-public import HighDimPolya.Quantitative.ResolventAverage
-public import HighDimPolya.Quantitative.RotationKernel
-public import HighDimPolya.Quantitative.ScaleBudget
-public import HighDimPolya.Quantitative.TurnRestriction
-public import HighDimPolya.Quantitative.VariationReduction
+public import HighDimPolya.Quantitative.PartitionAE
+public import HighDimPolya.Quantitative.TraceAbs
+public import HighDimPolya.Quantitative.TurnParameters
