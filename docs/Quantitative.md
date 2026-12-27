@@ -17,7 +17,7 @@ strict inequality.
 ## What the quantitative proof establishes
 
 Throughout the [quantitative modules](../HighDimPolya/Quantitative),
-$`p=d/2`$ is the normalized energy. Here $`H=\alpha_p W(p)`$ and
+$`p=d/2`$` is the normalized energy. Here `$`H=\alpha_p W(p)`$ and
 $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
 
 * [Profile](../HighDimPolya/Quantitative/Profile.lean) proves the shape
@@ -26,7 +26,7 @@ $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
   proves the trace formula for test functions supported away from zero,
   using the inclusive count of the compact compression.
 * [GaussianOverlap](../HighDimPolya/Quantitative/GaussianOverlap.lean)
-  proves $`R(a)\le J e^{-a}`$ for $`p\ge 2`$ and $`a\ge0`$.
+  proves $`R(a)\le J e^{-a}`$` for `$`p\ge 2`$` and `$`a\ge0`$.
   [SquareTrace](../HighDimPolya/Quantitative/SquareTrace.lean) turns this
   into a lower bound of $`JH`$ for the difference of the square traces.
   [SquareMoment](../HighDimPolya/Quantitative/SquareMoment.lean) proves
@@ -53,13 +53,13 @@ $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
 proves the full implication from one remaining bound,
 [`VariationEstimate A k`](../HighDimPolya/Quantitative/Variation.lean).
 It includes rescaling from normalized energy to arbitrary positive energy.
-A proof of the bound for some fixed $A$ and $k$ is still needed.
+A proof of the bound for some fixed $`A`$ and $`k`$ is still needed.
 
-In this bound $\rho=1/\lceil d^{1/16}\rceil$ and
-$L=\lceil (\log d)^2\rceil$. For a frame satisfying the Fourier heat
+In this bound $`\rho=1/\lceil d^{1/16}\rceil`$ and
+$`L=\lceil (\log d)^2\rceil`$. For a frame satisfying the Fourier heat
 loss inequality from [Frame](../HighDimPolya/Quantitative/Frame.lean), the
 expected difference of the two trial count errors at levels at distance
-at most $\rho$ must satisfy
+at most $`\rho`$ must satisfy
 
 ```math
 \left|\mathbb{E}\left[\operatorname{Err}(Q,f(t))-\operatorname{Err}(Q,y)\right]\right|
@@ -73,18 +73,40 @@ Several parts of this estimate have proofs.
   control directional moments, exceptional sets and translated overlaps.
 * [RotationFrame](../HighDimPolya/Quantitative/RotationFrame.lean)
   constructs the finite rotation system and proves cancellation of the
-  free counts.
+  free counts. [RotationSplit](../HighDimPolya/Quantitative/RotationSplit.lean)
+  proves the corresponding identity for the actual compressed count errors.
 * [Subdivision](../HighDimPolya/Quantitative/Subdivision.lean) proves
   the distributional identity for the independent residual variables.
   [RoundedPlane](../HighDimPolya/Quantitative/RoundedPlane.lean)
-  proves the weighted probability bound at scale $n$ with decay
-  $2^{-16n}$ and almost sure success for nonzero projected differences.
-  The test uses the sum of the two planar $\ell^1$ norms, which
-  strengthens the area requirement.
+  proves the weighted probability bound at scale $`n`$ with decay
+  $`2^{-16n}`$ and almost sure success for nonzero projected differences.
+  The test uses the sum of the two planar $`\ell^1`$ norms, which
+  strengthens the area requirement. [Conditioning](../HighDimPolya/Quantitative/Conditioning.lean)
+  proves that the chosen plane is determined by the coarse data.
+  [GridSquares](../HighDimPolya/Quantitative/GridSquares.lean) verifies the
+  directions on both enlarged supports, for all four pairs of signs.
+* [Slices](../HighDimPolya/Quantitative/Slices.lean) splits the retained
+  matrix kernel into disjoint pieces. [ScaleBudget](../HighDimPolya/Quantitative/ScaleBudget.lean)
+  proves the summed energy estimate with the full weight $`h^{-12}\rho^{-2}`$
+  and bounds the number of cutoffs.
 * [HeatLoss](../HighDimPolya/Quantitative/HeatLoss.lean) bounds the
   spatial cost of Gaussian smoothing in terms of the Fourier heat loss.
+  [SegmentTrace](../HighDimPolya/Quantitative/SegmentTrace.lean) and
+  [FourthTrace](../HighDimPolya/Quantitative/FourthTrace.lean) give trace
+  norm bounds for commutators with a single mask.
+* [IndexEstimate](../HighDimPolya/Quantitative/IndexEstimate.lean)
+  proves the variational count inequality in graph coordinates. The proof
+  uses [inclusive spectral windows](../HighDimPolya/Quantitative/CrossingSpace.lean)
+  and [a Hilbert–Schmidt estimate for countable block expansions](../HighDimPolya/Quantitative/BlockEnergy.lean).
+  [LocalInverse](../HighDimPolya/Quantitative/LocalInverse.lean) relates the
+  graph factors to the imaginary part of the local resolvent.
+* [ResolventAverage](../HighDimPolya/Quantitative/ResolventAverage.lean)
+  reduces single-multiplier variation to bounds for a continued trace.
+  The regularized counts converge at the threshold with the correct
+  inclusive convention.
 
-The index comparison, resolvent averaging and trace estimates still
-need to be combined into a proof of the stated variation bound.
-A successful build or axiom audit of the implication does not establish
-its hypothesis.
+The remaining work includes proving the continuation bounds for the
+particular trial multipliers, constructing a common trace-class majorant,
+and applying the index estimate and averaging to the localized operators.
+A successful build or axiom audit of the implications does not establish
+the variation bound.

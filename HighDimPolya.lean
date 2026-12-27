@@ -2,8 +2,9 @@ module
 
 public import HighDimPolya.Complexification
 public import HighDimPolya.FreeHeat
-public import HighDimPolya.Quantitative.EnvelopeMultiplier
-public import HighDimPolya.Quantitative.HeatLoss
-public import HighDimPolya.Quantitative.RotationFrame
-public import HighDimPolya.Quantitative.RoundedPlane
+public import HighDimPolya.Quantitative.IndexEstimate
+public import HighDimPolya.Quantitative.ResolventAverage
+public import HighDimPolya.Quantitative.RotationKernel
+public import HighDimPolya.Quantitative.ScaleBudget
+public import HighDimPolya.Quantitative.TurnRestriction
 public import HighDimPolya.Quantitative.VariationReduction
