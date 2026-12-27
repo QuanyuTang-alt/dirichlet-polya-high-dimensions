@@ -2,10 +2,4 @@ module
 
 public import HighDimPolya.Complexification
 public import HighDimPolya.FreeHeat
-public import HighDimPolya.Quantitative.GridPencil
-public import HighDimPolya.Quantitative.IndexReduction
-public import HighDimPolya.Quantitative.LineAverage
-public import HighDimPolya.Quantitative.PairProfile
-public import HighDimPolya.Quantitative.PairTrace
-public import HighDimPolya.Quantitative.SignedLocal
-public import HighDimPolya.Quantitative.SliceGram
+public import HighDimPolya.Quantitative.Deficit

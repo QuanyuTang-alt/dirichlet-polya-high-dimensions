@@ -1,11 +1,11 @@
 # Reading the proof
 
-[Solution.lean](../Solution.lean) states both results using the definitions
-in [Statement.lean](../HighDimPolya/Statement.lean). The actual counting
-argument ends in [HighDimension.lean](../HighDimPolya/HighDimension.lean).
-For a first reading, the two short files and the
-[identification of the spectra](../HighDimPolya/StatementBridge.lean) are
-the main entry points.
+The [public statements](../Solution.lean) use the definitions in
+[Statement.lean](../HighDimPolya/Statement.lean). For Theorem 1 of draft
+v16, see the [proof of the uniform rate](Quantitative.md). This page
+explains the common spectral foundations, the earlier fixed-coefficient
+bound and the proof of Corollary 3 in
+[HighDimension.lean](../HighDimPolya/HighDimension.lean).
 
 ## 1. The operator and the statement
 
@@ -17,7 +17,7 @@ Closure in this product imposes the Dirichlet condition, even when the boundary
 does not have a trace theory. The squared norm is mass plus Dirichlet energy.
 
 The following are proved in the library. In particular, they are not extra
-hypotheses at the two entry points.
+hypotheses in the public statements.
 
 | Question | Where to check |
 | --- | --- |

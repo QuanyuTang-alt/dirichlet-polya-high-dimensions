@@ -9,10 +9,11 @@ every dimension above the threshold. The required inequality is
 W(E)-N(E)\ge\left(1-Cd^{-1/1024}\right)\alpha_E W(E).
 ```
 
-This stronger theorem is **open in the formalization**. The original
-[proof](Proof.md) and its [public declarations](../Solution.lean) remain
-available. Corollary 3 of the draft has the same statement as the original
-strict inequality.
+The public theorem [`DirichletPolya.quantitative_counting_bound`](../Solution.lean#L64-L69)
+is proved by [`deficit16`](../HighDimPolya/Quantitative/Deficit.lean).
+It uses the same count, Weyl term and heat loss as the
+[earlier fixed-coefficient proof](Proof.md). That earlier proof still
+supplies the strict inequality in Corollary 3.
 
 ## What the quantitative proof establishes
 
@@ -47,26 +48,27 @@ $`\Lambda=d^{1/512}`$. The code uses real powers throughout.
   [cyclicity](../HighDimPolya/Quantitative/CyclicDilation.lean) and
   [polynomial approximation](../HighDimPolya/Quantitative/DilationBridge.lean).
 
-## Remaining estimate
+## Variation of the trial counts
 
 [`deficit_of_variation`](../HighDimPolya/Quantitative/VariationReduction.lean)
-proves the full implication from one remaining bound,
+combines the dilation estimate with the bound
 [`VariationEstimate A k`](../HighDimPolya/Quantitative/Variation.lean).
-It includes rescaling from normalized energy to arbitrary positive energy.
-A proof of the bound for some fixed $`A`$ and $`k`$ is still needed.
+The conclusion includes rescaling from normalized energy to arbitrary
+positive energy. The proof of the variation bound uses the following
+choice of scales.
 
 In this bound $`\rho=1/\lceil d^{1/16}\rceil`$ and
 $`L=\lceil (\log d)^2\rceil`$. For a frame satisfying the Fourier heat
 loss inequality from [Frame](../HighDimPolya/Quantitative/Frame.lean), the
 expected difference of the two trial count errors at levels at distance
-at most $`\rho`$ must satisfy
+at most $`\rho`$ satisfies
 
 ```math
 \left|\mathbb{E}\left[\operatorname{Err}(Q,f(t))-\operatorname{Err}(Q,y)\right]\right|
 \le A(1+\log d)^k\Lambda^{25}\rho H.
 ```
 
-Several parts of this estimate have proofs.
+The following steps control this expectation.
 
 * [EnvelopeMass](../HighDimPolya/Quantitative/EnvelopeMass.lean) and
   [EnvelopeOverlap](../HighDimPolya/Quantitative/EnvelopeOverlap.lean)
@@ -104,7 +106,6 @@ Several parts of this estimate have proofs.
   reduces single-multiplier variation to bounds for a continued trace.
   The regularized counts converge at the threshold with the correct
   inclusive convention.
-
 * [SliceTrace](../HighDimPolya/Quantitative/SliceTrace.lean)
   controls the average squared Hilbert–Schmidt norm of the localized
   operators. [PartitionAE](../HighDimPolya/Quantitative/PartitionAE.lean)
@@ -122,7 +123,7 @@ reduces the variation estimate to two bounds on actual averages.
 proves the first, `individualEstimate16`, with logarithmic power 10.
 It controls the variation of the count error in one row.
 
-The remaining bound, `CostEstimate16`, controls the expected absolute
+The second bound, `CostEstimate16`, controls the expected absolute
 change of the spectral index under rotation.
 [`deficit_of_rotation_cost`](../HighDimPolya/Quantitative/IndexReduction.lean)
 deduces the full statement of Theorem 1 from this bound.
@@ -139,6 +140,39 @@ deduces the full statement of Theorem 1 from this bound.
   the bound for the two-coordinate integral from complex continuation
   along a chosen direction. [SignedLocal](../HighDimPolya/Quantitative/SignedLocal.lean)
   identifies the difference of signed resolvents with the local graph factor.
+* [GridWindowAverage](../HighDimPolya/Quantitative/GridWindowAverage.lean)
+  controls the spectral windows by averaging over the rows.
+* [GridPairResolvent](../HighDimPolya/Quantitative/GridPairResolvent.lean)
+  and [GridLines](../HighDimPolya/Quantitative/GridLines.lean) give the
+  directional estimates for each pair of signs.
+  [GridGram](../HighDimPolya/Quantitative/GridGram.lean) identifies their
+  combination with a nonnegative energy. [GridAverage](../HighDimPolya/Quantitative/GridAverage.lean)
+  applies the four estimates after conditioning and proves `gridPieceEstimate16`.
+* [GridSeries](../HighDimPolya/Quantitative/GridSeries.lean) sums this
+  bound over the pieces. [GridIntegral](../HighDimPolya/Quantitative/GridIntegral.lean)
+  integrates the index inequality and removes the regularization.
+  [GridReduction](../HighDimPolya/Quantitative/GridReduction.lean)
+  combines the window and energy estimates to obtain `CostEstimate16 B 104`
+  for a universal constant.
 
-Applying the two types of resolvent averages to the actual operators and
-bounding their sum are still required to prove the rotation cost estimate.
+## Where the exponent comes from
+
+[`variationEstimate16`](../HighDimPolya/Quantitative/RotationVariation.lean)
+combines the logarithmic powers of the two estimates to give
+$`k=10+104+2=116`$. For this fixed power,
+[`scale_estimates`](../HighDimPolya/Quantitative/Scales.lean) proves that
+in all sufficiently large dimensions the variation and dilation errors
+obey the same bound,
+
+```math
+\max\!\left\{
+ (1+\log d)^{116}\Lambda^{25}\rho,\,
+ \Lambda^{32}d^{-1/2}\rho^{-3}
+\right\}
+\le \Lambda^{-1/2}=d^{-1/1024}.
+```
+
+[Closing](../HighDimPolya/Quantitative/Closing.lean) applies these estimates
+to the normalized count. The [final theorem](../HighDimPolya/Quantitative/Deficit.lean)
+supplies `gridPieceEstimate16` to `deficit_of_gridPiece16`, so the conclusion
+at arbitrary positive energy requires no auxiliary estimates as hypotheses.

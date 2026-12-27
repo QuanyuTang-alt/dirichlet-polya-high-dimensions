@@ -2,14 +2,15 @@
 version: "v0.4"
 
 project:
-  name: "The Dirichlet Pólya inequality in sufficiently high dimension"
+  name: "The Dirichlet Pólya inequality in sufficiently high dimensions"
   description: >-
-    For each 0 < c < 1, in all sufficiently large dimensions the inclusive
-    Dirichlet counting function of every open set of finite positive volume
-    is at most the Weyl term times 1 − cα, where α is the normalized loss
-    of free heat content at time d/(8E). The estimate holds at every
-    positive energy E. It implies the strict Dirichlet Pólya inequality for
-    every eigenvalue, with one dimension threshold for all sets and indices.
+    For all sufficiently large dimensions d, all open sets of finite positive
+    volume and all energies E > 0, the Weyl term W(E) and the inclusive
+    Dirichlet count N(E) satisfy W(E) − N(E) ≥ (1 − C d^(−1/1024)) α_E W(E)
+    for an absolute constant C > 0. Here α_E is the normalized loss of free
+    heat content at time d/(8E). The formalization also proves the estimate
+    for every fixed coefficient between zero and one and the strict Dirichlet
+    Pólya inequality for every positive eigenvalue index.
   authors:
     - Quanyu Tang
     - Zuoqin Wang
@@ -22,20 +23,18 @@ classification:
   msc2020: ["35P15", "35J05"]
 
 sources:
-  - title: "The Dirichlet Pólya Inequality in Sufficiently High Dimension"
+  - title: "The Dirichlet Pólya inequality in sufficiently high dimensions"
     authors: [Quanyu Tang, Zuoqin Wang]
     type: paper
     relationship: formalizes
-    location: "Introduction, main theorem (thm:main) and strict Pólya corollary (cor:strict-polya)"
+    location: "Draft v16, Introduction, Theorem 1 (th:main) and Corollary 3 (cor:strict)"
     note: >-
-      The authors' manuscript supplies the mathematical statements
-      and the informal argument. The README states both results and describes
-      the formal proof. The manuscript is private. Readers cannot independently
-      verify the source attribution from this repository. The title, authors
-      and theorem labels identify the version supplied for formalization.
-      In draft v16 the strict result is Corollary 3 (cor:strict).
-      The stronger uniform rate in v16 Theorem 1 (th:main) is under
-      development and is excluded from the verified main results.
+      Quanyu Tang and Zuoqin Wang supplied the manuscript and its informal
+      proof privately. DirichletPolya.quantitative_counting_bound states
+      Theorem 1 with the exponent 1/1024. DirichletPolya.strict_polya states
+      Corollary 3. DirichletPolya.counting_bound retains the fixed-coefficient
+      version from the earlier manuscript (thm:main). The explicit threshold
+      in Remark 2 uses a separate formalization.
 
 related_formalizations:
   - id: "HighDimPolya, privately supplied Lean development, revision 211"
@@ -53,13 +52,13 @@ related_formalizations:
 
 status:
   scope: >-
-    The two results below hold for arbitrary open sets of finite positive
-    volume, with no connectedness, boundedness or boundary regularity
-    condition. DirichletPolya.spectral_data also verifies attainment and
-    positivity of the variational levels, finiteness of the inclusive counts
-    and the strict bounds on the heat loss. Only the separate Comparator
-    statement file Challenge.lean has intentional proof holes, one for each
-    of the three compared declarations.
+    The three main results hold for arbitrary open sets of finite positive
+    volume without connectedness, boundedness or boundary regularity
+    assumptions. The additional declaration DirichletPolya.spectral_data
+    proves positivity and attainment of the variational levels, finiteness
+    of the inclusive counts and the strict bounds on the heat loss.
+    The separate statement file Challenge.lean has one intentional
+    placeholder for each of the four declarations compared by Comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -71,6 +70,12 @@ status:
       comparator_config: comparator.json
       literature_dependencies: []
     - declaration: DirichletPolya.strict_polya
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: DirichletPolya.quantitative_counting_bound
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -91,15 +96,18 @@ automation:
       tool_setup: >-
         Codex continued the preliminary Lean development from the authors'
         original informal proof. It completed missing estimates, joined the
-        proof steps, proved both results and the equivalence of the statement
-        with the operator spectrum, and prepared the verification files.
+        proof steps, proved the equivalence with the operator spectrum and
+        prepared the verification files. Codex also formalized the quantitative
+        estimate in draft v16 from the authors' informal proof.
   notes: >-
     The original mathematical argument is due to Quanyu Tang and Zuoqin
     Wang. AI systems generated substantial portions of the Lean code.
 
 fidelity:
   divergences: >-
-    Both statements preserve the hypotheses, quantifiers and constants.
+    The v16 statements preserve the hypotheses, quantifiers and constants.
+    The strict inequality is proved using the fixed-coefficient estimate.
+    The quantitative estimate has a separate proof with the exponent 1/1024.
     The public definition uses min–max on the graph closure of smooth
     compactly supported real functions. The proof identifies each level
     with the corresponding eigenvalue of the constructed Dirichlet operator,

@@ -1,25 +1,13 @@
-# The Dirichlet Pólya inequality in sufficiently high dimension
+# The Dirichlet Pólya inequality in sufficiently high dimensions
 
 **Paper authors — Quanyu Tang and Zuoqin Wang**
 
-Codex formalized the fixed-coefficient counting estimate and the strict
-Dirichlet Pólya inequality in Lean 4 from the authors’ original informal proof.
-The statements, proofs and verification tools are included here. The manuscript
-remains private.
-
-**Scope in draft v16.** The strict inequality is Corollary 3
-(`cor:strict`). Theorem 1 (`th:main`) of v16 adds a uniform rate,
-
-```math
-W(E)-N(E) \ge \bigl(1-Cd^{-1/1024}\bigr)\,\alpha_E W(E).
-```
-
-The [proof of this rate](docs/Quantitative.md) is in progress. The verified counting theorem below
-allows an arbitrary fixed coefficient. Its dimension threshold may depend
-on that coefficient, so it gives no power law for the error.
+Codex formalized Theorem 1 and Corollary 3 of draft v16 in Lean 4 from
+the authors’ informal proof. The earlier fixed-coefficient theorem and its
+proof are also included. The manuscript remains private.
 
 [Theorems](Solution.lean) · [Definitions](HighDimPolya/Statement.lean) ·
-[Proof guide](docs/Proof.md) · [Verification](#verification) ·
+[Uniform rate](docs/Quantitative.md) · [Proof guide](docs/Proof.md) · [Verification](#verification) ·
 [Automated checks](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions/actions) ·
 [Project metadata](formalization.yaml)
 
@@ -37,7 +25,7 @@ $`\int_\Omega |\nabla u|^2`$ on $`H^1_0(\Omega)`$. We list its eigenvalues
 0 \lt \lambda_1(H_D) \le \lambda_2(H_D) \le \cdots
 ```
 
-### Fixed-coefficient counting bound
+### Counting function and heat loss
 
 At energy $`E\gt 0`$, the count **includes** all eigenvalues equal to $`E`$.
 
@@ -58,6 +46,21 @@ from the set under the **whole-space** heat flow is
 \alpha_E=1-\frac{\langle\chi,e^{t\Delta}\chi\rangle_{L^2(\mathbb{R}^d)}}{V}.
 ```
 
+### Theorem 1 · Quantitative counting bound
+
+There are absolute constants $`C\gt 0`$ and $`d_0`$ such that for every
+integer $`d\ge d_0`$, every such open set and every $`E\gt 0`$,
+
+```math
+W(E)-N(E)\ge \left(1-Cd^{-1/1024}\right)\alpha_E W(E).
+```
+
+The same $`C`$ and $`d_0`$ work for all dimensions, sets and energies
+in this range. The [quantitative proof](docs/Quantitative.md) controls
+the error in the coefficient of $`\alpha_E W(E)`$ as the dimension grows.
+
+### Earlier fixed-coefficient theorem
+
 For every $`0\lt c\lt 1`$ there is an integer $`d_0(c)`$ such that for every
 $`d\ge d_0(c)`$, every such open set and every $`E\gt 0`$,
 
@@ -69,7 +72,7 @@ The threshold depends only on $`c`$. The bound holds at every positive
 energy, including the first eigenvalue. The heat loss satisfies
 $`0\lt\alpha_E\lt 1`$, so the count is strictly below the Weyl term.
 
-### Strict Dirichlet Pólya inequality
+### Corollary 3 · Strict Dirichlet Pólya inequality
 
 There is an integer $`d_{\ast}`$ such that for every $`d\ge d_{\ast}`$,
 every such open set and every integer $`j\ge 1`$,
@@ -78,6 +81,7 @@ every such open set and every integer $`j\ge 1`$,
 \lambda_j(H_D) \gt 4\pi^2 \left(\frac{j}{\omega_d V}\right)^{2/d}.
 ```
 
+The Lean proof uses the earlier fixed-coefficient theorem.
 Take $`c=1/2`$ in the counting bound and let $`E_j`$ be the right-hand side above.
 Then $`W(E_j)=j`$ and $`\alpha_{E_j}\gt 0`$, so $`N(E_j)\lt j`$. Since the count
 includes equality, $`\lambda_j(H_D)\gt E_j`$ even at a repeated eigenvalue.
@@ -87,8 +91,9 @@ One threshold works for every set and every index.
 
 | Paper version and result | Declaration in `Solution.lean` | Proof |
 | --- | --- | --- |
-| Original Theorem 1, `thm:main` | [`DirichletPolya.counting_bound`](Solution.lean#L22-L30) | [Uniform dimension bound and scaling](HighDimPolya/HighDimension.lean) |
-| Original Corollary 2, `cor:strict-polya` · v16 Corollary 3, `cor:strict` | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
+| v16 Theorem 1, `th:main` | [`DirichletPolya.quantitative_counting_bound`](Solution.lean#L64-L69) | [Uniform rate](HighDimPolya/Quantitative/Deficit.lean) |
+| v16 Corollary 3, `cor:strict` | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
+| Earlier Theorem 1, `thm:main` | [`DirichletPolya.counting_bound`](Solution.lean#L22-L30) | [Fixed coefficient and scaling](HighDimPolya/HighDimension.lean) |
 | Spectral and heat conventions | [`DirichletPolya.spectral_data`](Solution.lean#L48-L60) | [Attainment and finite counts](HighDimPolya/StatementBridge.lean) |
 
 The [Challenge](Challenge.lean) imports only Mathlib. It realizes
@@ -127,9 +132,8 @@ asks whether the leading term of Weyl’s law bounds the spectrum at every
 index. For example, the Dirichlet inequality is known for
 [Euclidean balls](https://doi.org/10.1007/s00222-023-01198-1).
 Here the dimension must be sufficiently large, but the shape is arbitrary.
-The fixed-coefficient estimate also quantifies the gap using the heat lost by the particular
-set at the energy in question. Neither result gives a numerical dimension
-threshold or settles the inequality in all dimensions.
+The results here give no numerical dimension threshold. The explicit
+threshold in Remark 2 of draft v16 has a separate formalization.
 
 ## Verification
 
@@ -144,7 +148,7 @@ lake env lean verification/Audit.lean
 ```
 
 [Solution.lean](Solution.lean) and all of its proof dependencies have complete
-proofs. [Challenge.lean](Challenge.lean) contains three intentional `sorry`
+proofs. [Challenge.lean](Challenge.lean) contains four intentional `sorry`
 placeholders for [Comparator](comparator.json), one per compared statement.
 It is built separately and is absent from the solution’s imports. The
 [axiom audit](verification/Audit.lean) checks the transitive dependencies of

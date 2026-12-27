@@ -24,8 +24,13 @@ SCHEMA = (
 )
 SCHEMA_HASH = "25ff6b25ca4511635aff4443cf20480c15e59dddf19591c730950b442ea54fce"
 LICENSE_HASH = "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
-RESULTS = ["DirichletPolya.counting_bound", "DirichletPolya.strict_polya"]
-TARGETS = RESULTS + ["DirichletPolya.spectral_data"]
+TARGETS = [
+    "DirichletPolya.counting_bound",
+    "DirichletPolya.strict_polya",
+    "DirichletPolya.spectral_data",
+    "DirichletPolya.quantitative_counting_bound",
+]
+RESULTS = [n for n in TARGETS if n != "DirichletPolya.spectral_data"]
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 AUTHORS = ["Quanyu Tang", "Zuoqin Wang"]
 
@@ -128,7 +133,7 @@ def check_sources():
             "unexpected Comparator fields")
     require(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution",
             "unexpected entry points")
-    require(config["theorem_names"] == TARGETS, "Comparator must check all three targets")
+    require(config["theorem_names"] == TARGETS, "Comparator must check all four targets")
     require(set(config["permitted_axioms"]) == AXIOMS, "unexpected permitted axioms")
     imports, sources = {}, {}
     for root, dirs, files in os.walk("."):
@@ -171,7 +176,7 @@ def check_sources():
     require(set(sources) - seen == {"Challenge", "verification.Audit"},
             f"check files outside the solution: {sorted(set(sources) - seen)}")
     print(f"{len(sources)} Lean sources checked. Solution reaches {len(seen)} modules.")
-    print("Definition text and all three theorem signatures match.")
+    print("Definition text and all four theorem signatures match.")
 
 
 if __name__ == "__main__":

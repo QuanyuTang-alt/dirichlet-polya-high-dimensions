@@ -6,7 +6,7 @@ module
 
 public import HighDimPolya
 
-/-! The two manuscript results and the supporting facts about the min–max
+/-! The counting bounds, strict Pólya inequality and facts about the min–max
 and counting definitions. All proofs use the Dirichlet operator constructed
 from the closed form. The statement-only Challenge is not imported. -/
 
@@ -58,5 +58,14 @@ theorem spectral_data (d : ℕ) (hd : 0 < d) (Ω : Set (Space d))
   · intro E
     rw [counted_indices hd ho hp hf]
     exact Set.finite_Iio _
+
+/-- Theorem 1 of the v16 manuscript. A single positive constant and a
+single dimension threshold work for all domains and all positive energies. -/
+theorem quantitative_counting_bound :
+    ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ Ω : Set (Space d),
+      IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ → ∀ E : ℝ, 0 < E →
+      weyl Ω E - (countingFunction Ω E : ℝ) ≥
+        (1 - C * (d : ℝ) ^ (-(1 : ℝ) / 1024)) * alpha Ω E * weyl Ω E := by
+  exact HighDimPolya.Quantitative.deficit16
 
 end DirichletPolya

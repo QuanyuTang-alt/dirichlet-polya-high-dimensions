@@ -1,6 +1,7 @@
 module
 import HighDimPolya
 import Solution
+import Mathlib.Tactic.Ring
 meta import Lean.Elab.Command
 meta import Lean.Util.CollectAxioms
 
@@ -20,7 +21,7 @@ run_cmd do
     | none => acc
   if names.isEmpty then throwError "No project declarations found"
   for target in #[``DirichletPolya.counting_bound, ``DirichletPolya.strict_polya,
-      ``DirichletPolya.spectral_data] do
+      ``DirichletPolya.spectral_data, ``DirichletPolya.quantitative_counting_bound] do
     unless names.contains target do throwError "Missing audited result: {target}"
   for n in names do
     let axioms ← collectAxioms n
@@ -37,3 +38,50 @@ run_cmd do
 #print axioms DirichletPolya.counting_bound
 #print axioms DirichletPolya.strict_polya
 #print axioms DirichletPolya.spectral_data
+#print axioms HighDimPolya.Quantitative.deficit16
+#print axioms DirichletPolya.quantitative_counting_bound
+
+/-! Independently restate the cited results using the notation of the paper. -/
+
+noncomputable section
+open MeasureTheory DirichletPolya
+open scoped ENNReal InnerProductSpace
+namespace DraftV16
+
+/-- Theorem 1 with the inclusive count and the free heat pairing expanded. -/
+theorem quantitative :
+    ∃ C : ℝ, 0 < C ∧ ∃ D : ℕ, ∀ d ≥ D, ∀ Ω : Set (EuclideanSpace ℝ (Fin d)),
+      ∀ ho : IsOpen Ω, 0 < volume Ω → ∀ hf : volume Ω < ⊤, ∀ E : ℝ, 0 < E →
+        let V := (volume Ω).toReal
+        let ballVol := (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
+        let W := ballVol / (2 * Real.pi) ^ d * V * E ^ ((d : ℝ) / 2)
+        let N := {n : ℕ | eigenvalue Ω (n + 1) ≤ E}.ncard
+        let χ : FreeHeat.State d := indicatorConstLp 2 ho.measurableSet hf.ne 1
+        let t := ((d : ℝ) / (8 * E)).toNNReal
+        let α := 1 - (⟪χ, FreeHeat.evolution d t χ⟫_ℂ).re / V
+        W - (N : ℝ) ≥ (1 - C * (d : ℝ) ^ (-(1 : ℝ) / 1024)) * α * W := by
+  obtain ⟨C, hC, D, h⟩ := quantitative_counting_bound
+  refine ⟨C, hC, max D 1, fun d hd Ω ho hp hf E he => ?_⟩
+  have hd' : 0 < d := lt_of_lt_of_le Nat.zero_lt_one ((le_max_right D 1).trans hd)
+  have eq := alpha_eq_heat_pairing hd' ho.measurableSet hf he
+  have bound := h d ((le_max_left D 1).trans hd) Ω ho hp hf E he
+  have hw : weyl Ω E = omega d / (2 * Real.pi) ^ d * vol Ω * E ^ ((d : ℝ) / 2) := by
+    unfold weyl
+    ring
+  dsimp only at eq
+  rw [eq, hw] at bound
+  exact bound
+
+/-- Corollary 3 with the two Euclidean volumes written out. -/
+theorem strict :
+    ∃ D : ℕ, ∀ d ≥ D, ∀ Ω : Set (EuclideanSpace ℝ (Fin d)),
+      IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ → ∀ j : ℕ, 1 ≤ j →
+        let V := (volume Ω).toReal
+        let ballVol := (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
+        eigenvalue Ω j > 4 * Real.pi ^ 2 * ((j : ℝ) / (ballVol * V)) ^ (2 / (d : ℝ)) :=
+  DirichletPolya.strict_polya
+
+#print axioms quantitative
+#print axioms strict
+end DraftV16
+end

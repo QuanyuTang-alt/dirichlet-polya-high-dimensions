@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this Lean formalization by its authors and the commit used."
-title: "The Dirichlet Pólya inequality in sufficiently high dimension"
+title: "The Dirichlet Pólya inequality in sufficiently high dimensions"
 type: software
 authors:
   - family-names: Tang
