@@ -3,9 +3,10 @@ module
 public import HighDimPolya.Complexification
 public import HighDimPolya.FreeHeat
 public import HighDimPolya.Quantitative.AveragedReduction
-public import HighDimPolya.Quantitative.CellFourier
-public import HighDimPolya.Quantitative.ComplexProfile
-public import HighDimPolya.Quantitative.IndexEstimate
-public import HighDimPolya.Quantitative.PartitionAE
-public import HighDimPolya.Quantitative.TraceAbs
+public import HighDimPolya.Quantitative.PencilTrace
+public import HighDimPolya.Quantitative.RowContinuation
+public import HighDimPolya.Quantitative.SliceBlock
+public import HighDimPolya.Quantitative.SquareIdentity
+public import HighDimPolya.Quantitative.TraceAssembly
+public import HighDimPolya.Quantitative.TurnAdjoint
 public import HighDimPolya.Quantitative.TurnParameters
