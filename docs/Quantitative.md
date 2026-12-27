@@ -1,15 +1,16 @@
-# Theorem 1.1 and the explicit exponent
+# Theorem 1 and the explicit exponent
 
-In the current manuscript, Theorem 1.1 asks for absolute constants
-$`C,\gamma\gt 0`$ and a threshold $`d_0`$ such that
+In draft v19, Theorem 1 asks for positive constants $`C,\gamma`$ and an
+integer $`d_0`$ with $`Cd_0^{-\gamma}\lt 1`$ such that
 
 ```math
-N(E)\le W(E)-\left(1-Cd^{-\gamma}\right)\alpha_E W(E).
+1-\frac{N(E)}{W(E)}\ge\left(1-Cd^{-\gamma}\right)\alpha_E.
 ```
 
-[`DirichletPolya.main_theorem`](../Solution.lean#L71-L82) takes
-$`\gamma=1/1024`$ and rearranges the inequality proved in the earlier
-v16 development,
+[`DirichletPolya.main_theorem_v19`](../Solution.lean#L84-L110) takes
+$`\gamma=1/1024`$. The proof increases the threshold using
+[`rate_tendsto`](../HighDimPolya/Quantitative/Scales.lean) and divides the
+following estimate by the strictly positive Weyl term,
 
 ```math
 W(E)-N(E)\ge\left(1-Cd^{-1/1024}\right)\alpha_E W(E).

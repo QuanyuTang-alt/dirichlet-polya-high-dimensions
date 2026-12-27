@@ -30,8 +30,10 @@ TARGETS = [
     "DirichletPolya.spectral_data",
     "DirichletPolya.quantitative_counting_bound",
     "DirichletPolya.main_theorem",
+    "DirichletPolya.main_theorem_v19",
 ]
 RESULTS = [
+    "DirichletPolya.main_theorem_v19",
     "DirichletPolya.main_theorem",
     "DirichletPolya.quantitative_counting_bound",
     "DirichletPolya.counting_bound",
@@ -140,7 +142,7 @@ def check_sources():
             "unexpected Comparator fields")
     require(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution",
             "unexpected entry points")
-    require(config["theorem_names"] == TARGETS, "Comparator must check all five targets")
+    require(config["theorem_names"] == TARGETS, "Comparator must check all six targets")
     require(set(config["permitted_axioms"]) == AXIOMS, "unexpected permitted axioms")
     imports, sources = {}, {}
     for root, dirs, files in os.walk("."):
@@ -183,7 +185,7 @@ def check_sources():
     require(set(sources) - seen == {"Challenge", "verification.Audit"},
             f"check files outside the solution: {sorted(set(sources) - seen)}")
     print(f"{len(sources)} Lean sources checked. Solution reaches {len(seen)} modules.")
-    print("Definition text and all five theorem signatures match.")
+    print("Definition text and all six theorem signatures match.")
 
 
 if __name__ == "__main__":

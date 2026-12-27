@@ -22,7 +22,7 @@ run_cmd do
   if names.isEmpty then throwError "No project declarations found"
   for target in #[``DirichletPolya.counting_bound, ``DirichletPolya.strict_polya,
       ``DirichletPolya.spectral_data, ``DirichletPolya.quantitative_counting_bound,
-      ``DirichletPolya.main_theorem] do
+      ``DirichletPolya.main_theorem, ``DirichletPolya.main_theorem_v19] do
     unless names.contains target do throwError "Missing audited result: {target}"
   for n in names do
     let axioms ← collectAxioms n
@@ -42,6 +42,7 @@ run_cmd do
 #print axioms HighDimPolya.Quantitative.deficit16
 #print axioms DirichletPolya.quantitative_counting_bound
 #print axioms DirichletPolya.main_theorem
+#print axioms DirichletPolya.main_theorem_v19
 
 /-! Check the current manuscript and the earlier v16 results in expanded notation. -/
 
@@ -50,9 +51,10 @@ open MeasureTheory DirichletPolya
 open scoped ENNReal InnerProductSpace
 namespace Manuscript
 
-/-- Theorem 1.1, with the volumes, heat pairing and inclusive count expanded. -/
+/-- Theorem 1 of v19 with the volumes, heat pairing and inclusive count expanded. -/
 theorem main_statement :
-    ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ D : ℕ, ∀ d ≥ D, ∀ Ω : Set (EuclideanSpace ℝ (Fin d)),
+    ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ D : ℕ, 0 < D ∧
+      C * (D : ℝ) ^ (-γ) < 1 ∧ ∀ d ≥ D, ∀ Ω : Set (EuclideanSpace ℝ (Fin d)),
       ∀ ho : IsOpen Ω, 0 < volume Ω → ∀ hf : volume Ω < ⊤, ∀ E : ℝ, 0 < E →
         let V := (volume Ω).toReal
         let ballVol := (volume (Metric.ball (0 : EuclideanSpace ℝ (Fin d)) 1)).toReal
@@ -61,17 +63,17 @@ theorem main_statement :
         let χ : FreeHeat.State d := indicatorConstLp 2 ho.measurableSet hf.ne 1
         let t := ((d : ℝ) / (8 * E)).toNNReal
         let α := 1 - (⟪χ, FreeHeat.evolution d t χ⟫_ℂ).re / V
-        (N : ℝ) ≤ W - (1 - C * (d : ℝ) ^ (-γ)) * α * W := by
-  obtain ⟨C, γ, hC, hγ, D, h⟩ := main_theorem
-  refine ⟨C, γ, hC, hγ, max D 1, fun d hd Ω ho hp hf E he => ?_⟩
-  have hd' : 0 < d := lt_of_lt_of_le Nat.zero_lt_one ((le_max_right D 1).trans hd)
-  have eq := alpha_eq_heat_pairing hd' ho.measurableSet hf he
-  have bound := h d ((le_max_left D 1).trans hd) Ω ho hp hf E he
+        1 - (N : ℝ) / W ≥ (1 - C * (d : ℝ) ^ (-γ)) * α := by
+  obtain ⟨C, hC, D, hD, hsmall, h⟩ := main_theorem_v19
+  refine ⟨C, 1 / 1024, hC, by norm_num, D, hD, ?_, fun d hd Ω ho hp hf E he => ?_⟩
+  · simpa only [neg_div] using hsmall
+  have eq := alpha_eq_heat_pairing (hD.trans_le hd) ho.measurableSet hf he
+  have bound := h d hd Ω ho hp hf E he
   have hw : weyl Ω E = omega d / (2 * Real.pi) ^ d * vol Ω * E ^ ((d : ℝ) / 2) := by
     unfold weyl
     ring
   dsimp only at eq
-  rw [eq, hw] at bound
+  rw [eq, hw, neg_div] at bound
   exact bound
 
 #print axioms main_statement

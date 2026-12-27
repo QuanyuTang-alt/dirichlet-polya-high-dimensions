@@ -68,7 +68,7 @@ theorem quantitative_counting_bound :
         (1 - C * (d : ℝ) ^ (-(1 : ℝ) / 1024)) * alpha Ω E * weyl Ω E := by
   exact HighDimPolya.Quantitative.deficit16
 
-/-- Theorem 1.1, equation (1.1), of the manuscript by Xiang He, Quanyu Tang
+/-- The earlier counting bound of Xiang He, Quanyu Tang
 and Zuoqin Wang. The constants and the dimension threshold are absolute. -/
 theorem main_theorem :
     ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ Ω : Set (Space d),
@@ -80,5 +80,33 @@ theorem main_theorem :
   intro d hd Ω ho hp hf E he
   rw [le_sub_iff_add_le, add_comm, ← le_sub_iff_add_le]
   simpa only [neg_div] using h d hd Ω ho hp hf E he
+
+/-- Theorem 1, equation (1.2), of draft v19 with the exponent specified in
+the manuscript's Lean formalization section. The error at the threshold
+is strictly less than one. -/
+theorem main_theorem_v19 :
+    ∃ C : ℝ, 0 < C ∧ ∃ d₀ : ℕ, 0 < d₀ ∧
+      C * (d₀ : ℝ) ^ (-(1 : ℝ) / 1024) < 1 ∧
+      ∀ d ≥ d₀, ∀ Ω : Set (Space d), IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ →
+      ∀ E : ℝ, 0 < E → 1 - (countingFunction Ω E : ℝ) / weyl Ω E ≥
+        (1 - C * (d : ℝ) ^ (-(1 : ℝ) / 1024)) * alpha Ω E := by
+  obtain ⟨C, hC, D, bound⟩ := quantitative_counting_bound
+  have small := HighDimPolya.Quantitative.rate_tendsto.const_mul C
+  rw [mul_zero] at small
+  obtain ⟨K, hK⟩ := Filter.eventually_atTop.mp
+    (small.eventually (gt_mem_nhds (zero_lt_one' ℝ)))
+  let D₀ := max K (max D 1)
+  have hm : max D 1 ≤ D₀ := le_max_right _ _
+  refine ⟨C, hC, D₀, Nat.zero_lt_one.trans_le ((le_max_right _ _).trans hm),
+    hK D₀ (le_max_left _ _), ?_⟩
+  intro d hd Ω ho hp hf E he
+  have hW : 0 < weyl Ω E :=
+    div_pos (mul_pos (mul_pos (HighDimPolya.realVolume_pos hp hf)
+      (HighDimPolya.unitBallVolume_pos d)) (Real.rpow_pos_of_pos he _))
+      (pow_pos (mul_pos (by norm_num) Real.pi_pos) _)
+  have hb := bound d (((le_max_left _ _).trans hm).trans hd) Ω ho hp hf E he
+  have h := (le_div_iff₀ hW).mpr hb
+  rw [sub_div, div_self hW.ne'] at h
+  exact h
 
 end DirichletPolya

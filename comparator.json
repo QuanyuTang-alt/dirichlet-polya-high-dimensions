@@ -6,7 +6,8 @@
     "DirichletPolya.strict_polya",
     "DirichletPolya.spectral_data",
     "DirichletPolya.quantitative_counting_bound",
-    "DirichletPolya.main_theorem"
+    "DirichletPolya.main_theorem",
+    "DirichletPolya.main_theorem_v19"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

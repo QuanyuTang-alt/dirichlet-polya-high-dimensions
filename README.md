@@ -2,9 +2,10 @@
 
 **Paper authors — Xiang He, Quanyu Tang and Zuoqin Wang**
 
-Codex formalized [Theorem 1.1](Solution.lean#L71-L82) of the authors’ manuscript
-in Lean 4. The proof uses the explicit exponent $`\gamma=1/1024`$ obtained
-from the authors’ earlier informal argument. The manuscript remains private.
+Codex formalized [Theorem 1](Solution.lean#L84-L110) of the authors’ manuscript
+in Lean 4, with $`\gamma=1/1024`$ as stated in its formalization section.
+The repository also contains the [strict eigenvalue inequality](Solution.lean#L34-L43)
+in Corollary 2. The proof builds on the authors’ earlier informal argument.
 
 [Theorems](Solution.lean) · [Definitions](HighDimPolya/Statement.lean) ·
 [Uniform rate](docs/Quantitative.md) · [Proof guide](docs/Proof.md) · [Verification](#verification) ·
@@ -46,31 +47,40 @@ from the set under the **whole-space** heat flow is
 \alpha_E=1-\frac{\langle\chi,e^{t\Delta}\chi\rangle_{L^2(\mathbb{R}^d)}}{V}.
 ```
 
-### Theorem 1.1 · Main counting inequality
+### Theorem 1 · Main counting inequality
 
-There exist absolute constants $`C,\gamma\gt 0`$ and an integer $`d_0`$
-such that for every $`d\ge d_0`$, every open set as above and every
-$`E\gt 0`$,
+There are absolute constants $`C,\gamma\gt 0`$ and a positive integer
+$`d_0`$ with $`Cd_0^{-\gamma}\lt 1`$ such that for every $`d\ge d_0`$,
+every open set as above and every $`E\gt 0`$,
 
 ```math
-N(E)\le W(E)-\left(1-Cd^{-\gamma}\right)\alpha_E W(E).
+1-\frac{N(E)}{W(E)}\ge \left(1-Cd^{-\gamma}\right)\alpha_E .
 ```
 
-The constants and threshold are independent of the dimension, set and
-energy. The [Lean statement](Solution.lean#L73-L77) quantifies over both
-positive constants, as in equation (1.1) of the manuscript.
-
-### Explicit exponent
-
-The [quantitative proof](docs/Quantitative.md) gives the stronger estimate
+The [Lean proof](Solution.lean#L84-L110) takes $`\gamma=1/1024`$ in
+equation (1.2). It uses the [uniform estimate](docs/Quantitative.md)
 
 ```math
 W(E)-N(E)\ge \left(1-Cd^{-1/1024}\right)\alpha_E W(E).
 ```
 
-Taking $`\gamma=1/1024`$ and rearranging yields Theorem 1.1.
-The proof of this explicit rate and the two results below remain available
-under their earlier names.
+Since $`Cd^{-1/1024}\to 0`$, the threshold can be increased until
+$`Cd_0^{-1/1024}\lt 1`$. Dividing by $`W(E)\gt 0`$ gives the stated form.
+The constants are independent of the dimension, set and energy.
+
+### Corollary 2 · Strict Dirichlet Pólya inequality
+
+For the same range of dimensions and sets, the right-hand side above
+is strictly positive. Thus $`N(E)\lt W(E)`$ at every positive energy.
+Equivalently, for every integer $`k\ge 1`$,
+
+```math
+\lambda_k(H_D)\gt 4\pi^2\left(\frac{k}{\omega_d V}\right)^{2/d}.
+```
+
+The existing Lean proof uses the fixed-coefficient estimate below with
+$`c=1/2`$. At the energy on the right the Weyl term equals $`k`$, so the
+inclusive count is less than $`k`$ even at a repeated eigenvalue.
 
 ### Earlier fixed-coefficient theorem
 
@@ -85,29 +95,15 @@ The threshold depends only on $`c`$. The bound holds at every positive
 energy, including the first eigenvalue. The heat loss satisfies
 $`0\lt\alpha_E\lt 1`$, so the count is strictly below the Weyl term.
 
-### Strict Dirichlet Pólya inequality
-
-There is an integer $`d_{\ast}`$ such that for every $`d\ge d_{\ast}`$,
-every such open set and every integer $`j\ge 1`$,
-
-```math
-\lambda_j(H_D) \gt 4\pi^2 \left(\frac{j}{\omega_d V}\right)^{2/d}.
-```
-
-The Lean proof uses the earlier fixed-coefficient theorem.
-Take $`c=1/2`$ in the counting bound and let $`E_j`$ be the right-hand side above.
-Then $`W(E_j)=j`$ and $`\alpha_{E_j}\gt 0`$, so $`N(E_j)\lt j`$. Since the count
-includes equality, $`\lambda_j(H_D)\gt E_j`$ even at a repeated eigenvalue.
-One threshold works for every set and every index.
-
 ## What is checked
 
 | Result | Declaration in `Solution.lean` | Proof |
 | --- | --- | --- |
-| Theorem 1.1, equation (1.1) | [`DirichletPolya.main_theorem`](Solution.lean#L71-L82) | [Choice of exponent and rearrangement](Solution.lean#L78-L82) |
+| Theorem 1, equation (1.2) | [`DirichletPolya.main_theorem_v19`](Solution.lean#L84-L110) | [Threshold and normalization](Solution.lean#L93-L110) |
+| Earlier counting form | [`DirichletPolya.main_theorem`](Solution.lean#L71-L82) | [Choice of exponent](Solution.lean#L78-L82) |
 | Explicit rate | [`DirichletPolya.quantitative_counting_bound`](Solution.lean#L64-L69) | [Uniform rate](HighDimPolya/Quantitative/Deficit.lean) |
 | Fixed coefficient | [`DirichletPolya.counting_bound`](Solution.lean#L22-L30) | [Fixed coefficient and scaling](HighDimPolya/HighDimension.lean) |
-| Strict eigenvalue bound | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
+| Corollary 2 | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
 | Spectral and heat conventions | [`DirichletPolya.spectral_data`](Solution.lean#L48-L60) | [Attainment and finite counts](HighDimPolya/StatementBridge.lean) |
 
 The [Challenge](Challenge.lean) imports only Mathlib. It realizes
@@ -161,13 +157,13 @@ lake env lean verification/Audit.lean
 ```
 
 [Solution.lean](Solution.lean) and all of its proof dependencies have complete
-proofs. [Challenge.lean](Challenge.lean) contains five intentional `sorry`
+proofs. [Challenge.lean](Challenge.lean) contains six intentional `sorry`
 placeholders for [Comparator](comparator.json), one per compared statement.
 It is built separately and is absent from the solution’s imports. The
 [axiom audit](verification/Audit.lean) checks the transitive dependencies of
 all project declarations imported from the proof library and solution.
 It permits only `propext`, `Classical.choice` and `Quot.sound`.
-A [second statement of Theorem 1.1](verification/Audit.lean#L53-L75) checks
+A [second statement of Theorem 1](verification/Audit.lean#L54-L77) checks
 the same inequality with the volumes, count and free heat pairing expanded.
 
 For the sandboxed comparison, run `./scripts/verify-comparator.sh` on Linux with
@@ -177,7 +173,7 @@ proof, audits the axioms and runs the comparison. The
 source layout, dependency pins and correspondence of the statements.
 
 See the [verification guide](docs/Verification.md) for details and the files
-used by [Palomar](https://submit.palomar-registry.org/). The private manuscript is identified in [formalization.yaml](formalization.yaml).
+used by [Palomar](https://submit.palomar-registry.org/). The manuscript is identified in [formalization.yaml](formalization.yaml).
 The source attribution cannot be checked from this repository alone. The review
 status is self-assessed. No independent human review or claim of novelty is implied.
 

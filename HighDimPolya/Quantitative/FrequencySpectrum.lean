@@ -54,16 +54,29 @@ lemma S16_factor : S16 hs hc =
   change ((G).comp (U.comp (adjoint U))).comp G = _
   simp only [comp_assoc,U]
 
-lemma scaledCompression_factor : scaledCompression hs hc =
-    (adjoint (frequencyFactor16 hs hc)).comp (frequencyFactor16 hs hc) := by
-  have hh := boundedMultiplier_comp_of_ae (angularFrequencyMeasure d)
-    (sqrtG16Top d hc) (sqrtG16Top d hc) (scaledTop d hc) (by
-      filter_upwards [sqrtG16Top_coeFn d hc, scaledTop_coeFn d hc] with ξ hξ hξ'
-      rw [hξ,hξ',← Complex.ofReal_mul, ← sq,Real.sq_sqrt (g16_pos t ξ).le]
-      rfl)
-  unfold scaledCompression domainMultiplierCompression frequencyFactor16
-  rw [adjoint_comp,(sqrtG16Top_selfAdjoint hc).adjoint_eq,hh]
+/-- Keep the adjoint calculation independent of the concrete Fourier transform.
+The kernel can then check associativity without unfolding the isometry. -/
+private lemma factor_of_multiplier_square {A B : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℂ A] [CompleteSpace A]
+    [NormedAddCommGroup B] [InnerProductSpace ℂ B] [CompleteSpace B]
+    (U : A →L[ℂ] B) (M R : B →L[ℂ] B)
+    (hR : IsSelfAdjoint R) (hM : M = R.comp R) :
+    (adjoint U).comp (M.comp U) = (adjoint (R.comp U)).comp (R.comp U) := by
+  rw [adjoint_comp, hR.adjoint_eq, hM]
   simp only [comp_assoc]
+
+private lemma scaled_multiplier_square :
+    boundedMultiplier (angularFrequencyMeasure d) (scaledTop d hc) = (G).comp G := by
+  apply boundedMultiplier_comp_of_ae
+  filter_upwards [sqrtG16Top_coeFn d hc, scaledTop_coeFn d hc] with ξ hξ hξ'
+  rw [hξ, hξ', ← Complex.ofReal_mul, ← sq, Real.sq_sqrt (g16_pos t ξ).le]
+  rfl
+
+lemma scaledCompression_factor : scaledCompression hs hc =
+    (adjoint (frequencyFactor16 hs hc)).comp (frequencyFactor16 hs hc) :=
+  factor_of_multiplier_square (domainFourierIsometry hs).toContinuousLinearMap
+    (boundedMultiplier (angularFrequencyMeasure d) (scaledTop d hc)) G
+    (sqrtG16Top_selfAdjoint hc) (scaled_multiplier_square hc)
 
 lemma S16_positive : (S16 hs hc).IsPositive := by
   rw [S16_factor]
