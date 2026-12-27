@@ -10,17 +10,16 @@ earlier version of the formalization.
 | --- | --- |
 | [lean-toolchain](../lean-toolchain), [lakefile.toml](../lakefile.toml), [lake-manifest.json](../lake-manifest.json) | Lean 4.37.1 and the exact Git revisions of Mathlib and its dependencies |
 | [Challenge.lean](../Challenge.lean) | The independent statement, including all definitions, with only Mathlib imports |
-| [Solution.lean](../Solution.lean) | The four proved declarations |
+| [Solution.lean](../Solution.lean) | The five proved declarations |
 | [HighDimPolya.lean](../HighDimPolya.lean) | Library entry point, including the min–max identification |
-| [verification/Audit.lean](../verification/Audit.lean) | A transitive axiom check and twelve explicit axiom reports |
+| [verification/Audit.lean](../verification/Audit.lean) | A transitive axiom check and fourteen explicit axiom reports |
 | [comparator.json](../comparator.json) | Compared declarations and allowed axioms |
 | [formalization.yaml](../formalization.yaml) | Authorship, source, scope, proof history and review status |
 
-The v16 targets are `DirichletPolya.quantitative_counting_bound` and
-`DirichletPolya.strict_polya`. Comparator also checks the earlier
-fixed-coefficient result `DirichletPolya.counting_bound`.
-The fourth target, `DirichletPolya.spectral_data`,
-checks the spectral and heat-content facts used to interpret the definitions.
+The main target is [`DirichletPolya.main_theorem`](../Solution.lean#L71-L82).
+Comparator also checks the explicit exponent (`quantitative_counting_bound`),
+the fixed coefficient (`counting_bound`), the eigenvalue inequality
+(`strict_polya`) and the spectral and heat-content facts (`spectral_data`).
 The audit also reports the dependencies of the equivalence with the complex
 variational formulation (`DirichletPolya.complexTrialLevels_eq`), the generator
 on Schwartz functions (`DirichletPolya.FreeHeat.generator`), and the heat
@@ -29,12 +28,12 @@ underlying theorems
 `HighDimPolya.Quantitative.deficit16`, `HighDimPolya.dirichlet_counting_bound`
 and `HighDimPolya.strict_dirichlet_polya`.
 
-The [last two checks](../verification/Audit.lean#L44) restate the cited
-results directly on Euclidean space. For Theorem 1, the test expands the
-Weyl term and inclusive count and uses the whole-space heat semigroup
-pairing. For Corollary 3, it expands both volumes and uses the strict
-inequality starting at index one. Lean checks both statements against
-the proofs imported from Solution on every verification run.
+The [expanded statement of Theorem 1.1](../verification/Audit.lean#L53-L75)
+uses Euclidean volume, the inclusive count and the whole-space heat
+semigroup pairing directly. Lean checks that the public theorem implies
+this formulation with both positive constants quantified before the
+dimension. The audit retains the corresponding checks of the earlier
+explicit rate and strict eigenvalue inequality.
 
 ## Build and audit
 
@@ -49,23 +48,25 @@ lake env lean verification/Audit.lean
 ```
 
 To build just the proof, use `lake build Solution`. A full build also checks the
-separate Challenge and reports its four statement placeholders. No proof
+separate Challenge and reports its five statement placeholders. No proof
 uses those placeholders. The two entry points have the same declaration names
 in separate Lean environments, so import only one of them at a time.
 
 The audit imports the proof library and Solution. For each project declaration
 in that environment it computes `Lean.collectAxioms` and fails on any dependency
 outside `propext`, `Classical.choice` and `Quot.sound`. It also checks that all
-four target declarations were included. To inspect the three main results
+five target declarations were included. To inspect the four results
 interactively, use a separate Lean file at the project root.
 
 ```lean
 module
 import Solution
 
+#print DirichletPolya.main_theorem
 #print DirichletPolya.quantitative_counting_bound
 #print DirichletPolya.counting_bound
 #print DirichletPolya.strict_polya
+#print axioms DirichletPolya.main_theorem
 #print axioms DirichletPolya.quantitative_counting_bound
 #print axioms DirichletPolya.counting_bound
 #print axioms DirichletPolya.strict_polya
@@ -86,7 +87,7 @@ It uses a temporary copy of the configuration to select the bundled
 It leaves [comparator.json](../comparator.json) unchanged. The
 [verification workflow](../.github/workflows/lean.yml) performs the build,
 audit and replay on a fresh hosted runner. The complete dependency closure
-of the four proofs can take substantial time and memory to replay.
+of the five proofs can take substantial time and memory to replay.
 
 ## Source preflight
 

@@ -113,4 +113,13 @@ theorem quantitative_counting_bound :
         (1 - C * (d : ℝ) ^ (-(1 : ℝ) / 1024)) * alpha Ω E * weyl Ω E := by
   sorry
 
+/-- Theorem 1.1, equation (1.1), of the manuscript by Xiang He, Quanyu Tang
+and Zuoqin Wang. The constants and the dimension threshold are absolute. -/
+theorem main_theorem :
+    ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ Ω : Set (Space d),
+      IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ → ∀ E : ℝ, 0 < E →
+      (countingFunction Ω E : ℝ) ≤
+        weyl Ω E - (1 - C * (d : ℝ) ^ (-γ)) * alpha Ω E * weyl Ω E := by
+  sorry
+
 end DirichletPolya

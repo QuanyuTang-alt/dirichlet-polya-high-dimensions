@@ -1,19 +1,27 @@
-# Counting estimate in draft v16
+# Theorem 1.1 and the explicit exponent
 
-The original counting theorem holds for every fixed coefficient strictly
-between zero and one. Its threshold can depend on that coefficient.
-Theorem 1 in draft v16 requires a single pair of constants that works for
-every dimension above the threshold. The required inequality is
+In the current manuscript, Theorem 1.1 asks for absolute constants
+$`C,\gamma\gt 0`$ and a threshold $`d_0`$ such that
+
+```math
+N(E)\le W(E)-\left(1-Cd^{-\gamma}\right)\alpha_E W(E).
+```
+
+[`DirichletPolya.main_theorem`](../Solution.lean#L71-L82) takes
+$`\gamma=1/1024`$ and rearranges the inequality proved in the earlier
+v16 development,
 
 ```math
 W(E)-N(E)\ge\left(1-Cd^{-1/1024}\right)\alpha_E W(E).
 ```
 
-The public theorem [`DirichletPolya.quantitative_counting_bound`](../Solution.lean#L64-L69)
-is proved by [`deficit16`](../HighDimPolya/Quantitative/Deficit.lean).
-It uses the same count, Weyl term and heat loss as the
-[earlier fixed-coefficient proof](Proof.md). That earlier proof still
-supplies the strict inequality in Corollary 3.
+Both statements use the same inclusive count, Weyl term and heat time.
+The proof below follows the earlier quantitative argument and supplies
+a specific exponent for the current statement. Its public declaration
+[`quantitative_counting_bound`](../Solution.lean#L64-L69) is proved by
+[`deficit16`](../HighDimPolya/Quantitative/Deficit.lean).
+The [fixed-coefficient argument](Proof.md) also proves the strict
+eigenvalue inequality independently of this rate.
 
 ## What the quantitative proof establishes
 
@@ -126,7 +134,7 @@ It controls the variation of the count error in one row.
 The second bound, `CostEstimate16`, controls the expected absolute
 change of the spectral index under rotation.
 [`deficit_of_rotation_cost`](../HighDimPolya/Quantitative/IndexReduction.lean)
-deduces the full statement of Theorem 1 from this bound.
+deduces the explicit rate from this bound.
 
 * [GridExpansion](../HighDimPolya/Quantitative/GridExpansion.lean)
   proves that the double sum over pairs of cutoffs converges on all

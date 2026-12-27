@@ -1,10 +1,9 @@
 # Reading the proof
 
 The [public statements](../Solution.lean) use the definitions in
-[Statement.lean](../HighDimPolya/Statement.lean). For Theorem 1 of draft
-v16, see the [proof of the uniform rate](Quantitative.md). This page
+[Statement.lean](../HighDimPolya/Statement.lean). For Theorem 1.1, see the [proof of the uniform rate](Quantitative.md). This page
 explains the common spectral foundations, the earlier fixed-coefficient
-bound and the proof of Corollary 3 in
+bound and the proof of the strict eigenvalue inequality in
 [HighDimension.lean](../HighDimPolya/HighDimension.lean).
 
 ## 1. The operator and the statement

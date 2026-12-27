@@ -29,10 +29,16 @@ TARGETS = [
     "DirichletPolya.strict_polya",
     "DirichletPolya.spectral_data",
     "DirichletPolya.quantitative_counting_bound",
+    "DirichletPolya.main_theorem",
 ]
-RESULTS = [n for n in TARGETS if n != "DirichletPolya.spectral_data"]
+RESULTS = [
+    "DirichletPolya.main_theorem",
+    "DirichletPolya.quantitative_counting_bound",
+    "DirichletPolya.counting_bound",
+    "DirichletPolya.strict_polya",
+]
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-AUTHORS = ["Quanyu Tang", "Zuoqin Wang"]
+AUTHORS = ["Xiang He", "Quanyu Tang", "Zuoqin Wang"]
 
 
 def require(ok, message):
@@ -62,6 +68,7 @@ def check_metadata(schema_path):
     project = meta["project"]
     require(0 < len(project["name"].strip()) <= 300, "invalid project name")
     require(project["authors"] == AUTHORS, "author list changed")
+    require(meta["sources"][0]["authors"] == AUTHORS, "manuscript author list changed")
     require(project["responsible_maintainers"], "missing responsible maintainer")
     require(0 < len(project["description"].strip()) <= 10000, "invalid project description")
     require(project["license"] == "Apache-2.0", "unexpected license in metadata")
@@ -133,7 +140,7 @@ def check_sources():
             "unexpected Comparator fields")
     require(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution",
             "unexpected entry points")
-    require(config["theorem_names"] == TARGETS, "Comparator must check all four targets")
+    require(config["theorem_names"] == TARGETS, "Comparator must check all five targets")
     require(set(config["permitted_axioms"]) == AXIOMS, "unexpected permitted axioms")
     imports, sources = {}, {}
     for root, dirs, files in os.walk("."):
@@ -176,7 +183,7 @@ def check_sources():
     require(set(sources) - seen == {"Challenge", "verification.Audit"},
             f"check files outside the solution: {sorted(set(sources) - seen)}")
     print(f"{len(sources)} Lean sources checked. Solution reaches {len(seen)} modules.")
-    print("Definition text and all four theorem signatures match.")
+    print("Definition text and all five theorem signatures match.")
 
 
 if __name__ == "__main__":

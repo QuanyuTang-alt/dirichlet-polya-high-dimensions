@@ -4,14 +4,15 @@ version: "v0.4"
 project:
   name: "The Dirichlet Pólya inequality in sufficiently high dimensions"
   description: >-
-    For all sufficiently large dimensions d, all open sets of finite positive
-    volume and all energies E > 0, the Weyl term W(E) and the inclusive
-    Dirichlet count N(E) satisfy W(E) − N(E) ≥ (1 − C d^(−1/1024)) α_E W(E)
-    for an absolute constant C > 0. Here α_E is the normalized loss of free
-    heat content at time d/(8E). The formalization also proves the estimate
-    for every fixed coefficient between zero and one and the strict Dirichlet
-    Pólya inequality for every positive eigenvalue index.
+    There are absolute constants C, γ > 0 and a dimension threshold d₀ such
+    that in every dimension d ≥ d₀, on every open set of finite positive
+    volume and at every energy E > 0, the inclusive Dirichlet count satisfies
+    N(E) ≤ W(E) − (1 − C d^(−γ)) α_E W(E). Here W is the Weyl term and α_E
+    is the fraction of free heat lost at time d/(8E). The proof takes
+    γ = 1/1024. The strict eigenvalue inequality and the earlier counting
+    estimates are also included.
   authors:
+    - Xiang He
     - Quanyu Tang
     - Zuoqin Wang
   responsible_maintainers:
@@ -24,17 +25,17 @@ classification:
 
 sources:
   - title: "The Dirichlet Pólya inequality in sufficiently high dimensions"
-    authors: [Quanyu Tang, Zuoqin Wang]
+    authors: [Xiang He, Quanyu Tang, Zuoqin Wang]
     type: paper
     relationship: formalizes
-    location: "Draft v16, Introduction, Theorem 1 (th:main) and Corollary 3 (cor:strict)"
+    location: "Draft 1227, Introduction, Theorem 1.1 (main), equation (1.1) (target)"
     note: >-
-      Quanyu Tang and Zuoqin Wang supplied the manuscript and its informal
-      proof privately. DirichletPolya.quantitative_counting_bound states
-      Theorem 1 with the exponent 1/1024. DirichletPolya.strict_polya states
-      Corollary 3. DirichletPolya.counting_bound retains the fixed-coefficient
-      version from the earlier manuscript (thm:main). The explicit threshold
-      in Remark 2 uses a separate formalization.
+      The privately supplied draft states the result with an existential
+      positive exponent. DirichletPolya.main_theorem proves it using
+      DirichletPolya.quantitative_counting_bound from the earlier v16
+      development. The project also retains the fixed-coefficient theorem
+      and the strict eigenvalue bound. The author order was supplied by
+      the maintainer.
 
 related_formalizations:
   - id: "HighDimPolya, privately supplied Lean development, revision 211"
@@ -52,17 +53,29 @@ related_formalizations:
 
 status:
   scope: >-
-    The three main results hold for arbitrary open sets of finite positive
+    All four results hold for arbitrary open sets of finite positive
     volume without connectedness, boundedness or boundary regularity
     assumptions. The additional declaration DirichletPolya.spectral_data
     proves positivity and attainment of the variational levels, finiteness
     of the inclusive counts and the strict bounds on the heat loss.
     The separate statement file Challenge.lean has one intentional
-    placeholder for each of the four declarations compared by Comparator.
+    placeholder for each of the five declarations compared by Comparator.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
+    - declaration: DirichletPolya.main_theorem
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: DirichletPolya.quantitative_counting_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
     - declaration: DirichletPolya.counting_bound
       file: Solution.lean
       sorry_count: 0
@@ -70,12 +83,6 @@ status:
       comparator_config: comparator.json
       literature_dependencies: []
     - declaration: DirichletPolya.strict_polya
-      file: Solution.lean
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: comparator.json
-      literature_dependencies: []
-    - declaration: DirichletPolya.quantitative_counting_bound
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -94,20 +101,22 @@ automation:
       models: [Codex]
       framework: "OpenAI Codex, Lean 4 and Mathlib"
       tool_setup: >-
-        Codex continued the preliminary Lean development from the authors'
-        original informal proof. It completed missing estimates, joined the
-        proof steps, proved the equivalence with the operator spectrum and
-        prepared the verification files. Codex also formalized the quantitative
-        estimate in draft v16 from the authors' informal proof.
+        Codex continued the preliminary Lean development, completed the
+        fixed-coefficient and strict proofs, and formalized the explicit
+        quantitative estimate from draft v16. It then derived Theorem 1.1
+        of draft 1227 and checked it with the heat pairing and volumes
+        written out.
   notes: >-
-    The original mathematical argument is due to Quanyu Tang and Zuoqin
-    Wang. AI systems generated substantial portions of the Lean code.
+    The current manuscript is by Xiang He, Quanyu Tang and Zuoqin Wang.
+    AI systems generated substantial portions of the Lean code.
 
 fidelity:
   divergences: >-
-    The v16 statements preserve the hypotheses, quantifiers and constants.
-    The strict inequality is proved using the fixed-coefficient estimate.
-    The quantitative estimate has a separate proof with the exponent 1/1024.
+    Theorem 1.1 is stated with both constants and the dimension threshold
+    quantified before the dimension, open set and energy. The proof supplies
+    the exponent 1/1024 from the earlier proof and rearranges the deficit
+    inequality. It does not claim a line-by-line translation of draft 1227.
+    The strict eigenvalue inequality follows from the fixed-coefficient bound.
     The public definition uses min–max on the graph closure of smooth
     compactly supported real functions. The proof identifies each level
     with the corresponding eigenvalue of the constructed Dirichlet operator,

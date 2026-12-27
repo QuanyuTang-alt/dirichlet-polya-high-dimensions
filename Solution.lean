@@ -68,4 +68,17 @@ theorem quantitative_counting_bound :
         (1 - C * (d : ℝ) ^ (-(1 : ℝ) / 1024)) * alpha Ω E * weyl Ω E := by
   exact HighDimPolya.Quantitative.deficit16
 
+/-- Theorem 1.1, equation (1.1), of the manuscript by Xiang He, Quanyu Tang
+and Zuoqin Wang. The constants and the dimension threshold are absolute. -/
+theorem main_theorem :
+    ∃ C γ : ℝ, 0 < C ∧ 0 < γ ∧ ∃ d₀ : ℕ, ∀ d ≥ d₀, ∀ Ω : Set (Space d),
+      IsOpen Ω → 0 < volume Ω → volume Ω < ⊤ → ∀ E : ℝ, 0 < E →
+      (countingFunction Ω E : ℝ) ≤
+        weyl Ω E - (1 - C * (d : ℝ) ^ (-γ)) * alpha Ω E * weyl Ω E := by
+  obtain ⟨C, hC, D, h⟩ := quantitative_counting_bound
+  refine ⟨C, 1 / 1024, hC, by norm_num, D, ?_⟩
+  intro d hd Ω ho hp hf E he
+  rw [le_sub_iff_add_le, add_comm, ← le_sub_iff_add_le]
+  simpa only [neg_div] using h d hd Ω ho hp hf E he
+
 end DirichletPolya
