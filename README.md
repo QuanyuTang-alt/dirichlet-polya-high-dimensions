@@ -2,9 +2,21 @@
 
 **Paper authors — Quanyu Tang and Zuoqin Wang**
 
-Codex completed the Lean 4 formalization based on the authors’ original
-informal proof. The repository contains the statements, proofs and
-verification tools. The authors’ manuscript is not distributed here.
+Codex formalized the fixed-coefficient counting estimate and the strict
+Dirichlet Pólya inequality in Lean 4 from the authors’ original informal proof.
+The statements, proofs and verification tools are included here. The manuscript
+remains private.
+
+**Scope in draft v16.** The strict inequality is Corollary 3
+(`cor:strict`). Theorem 1 (`th:main`) of v16 adds a uniform rate,
+
+```math
+W(E)-N(E) \ge \bigl(1-Cd^{-1/1024}\bigr)\,\alpha_E W(E).
+```
+
+The [proof of this rate](docs/Quantitative.md) is in progress. The verified counting theorem below
+allows an arbitrary fixed coefficient. Its dimension threshold may depend
+on that coefficient, so it gives no power law for the error.
 
 [Theorems](Solution.lean) · [Definitions](HighDimPolya/Statement.lean) ·
 [Proof guide](docs/Proof.md) · [Verification](#verification) ·
@@ -25,7 +37,7 @@ $`\int_\Omega |\nabla u|^2`$ on $`H^1_0(\Omega)`$. We list its eigenvalues
 0 \lt \lambda_1(H_D) \le \lambda_2(H_D) \le \cdots
 ```
 
-### Theorem 1 · Quantitative counting bound
+### Fixed-coefficient counting bound
 
 At energy $`E\gt 0`$, the count **includes** all eigenvalues equal to $`E`$.
 
@@ -57,7 +69,7 @@ The threshold depends only on $`c`$. The bound holds at every positive
 energy, including the first eigenvalue. The heat loss satisfies
 $`0\lt\alpha_E\lt 1`$, so the count is strictly below the Weyl term.
 
-### Corollary 2 · Strict Dirichlet Pólya inequality
+### Strict Dirichlet Pólya inequality
 
 There is an integer $`d_{\ast}`$ such that for every $`d\ge d_{\ast}`$,
 every such open set and every integer $`j\ge 1`$,
@@ -66,17 +78,17 @@ every such open set and every integer $`j\ge 1`$,
 \lambda_j(H_D) \gt 4\pi^2 \left(\frac{j}{\omega_d V}\right)^{2/d}.
 ```
 
-Take $`c=1/2`$ in Theorem 1 and let $`E_j`$ be the right-hand side above.
+Take $`c=1/2`$ in the counting bound and let $`E_j`$ be the right-hand side above.
 Then $`W(E_j)=j`$ and $`\alpha_{E_j}\gt 0`$, so $`N(E_j)\lt j`$. Since the count
 includes equality, $`\lambda_j(H_D)\gt E_j`$ even at a repeated eigenvalue.
 One threshold works for every set and every index.
 
 ## What is checked
 
-| Manuscript | Declaration in `Solution.lean` | Proof |
+| Paper version and result | Declaration in `Solution.lean` | Proof |
 | --- | --- | --- |
-| Theorem 1, `thm:main` | [`DirichletPolya.counting_bound`](Solution.lean#L22-L30) | [Uniform dimension bound and scaling](HighDimPolya/HighDimension.lean) |
-| Corollary 2, `cor:strict-polya` | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
+| Original Theorem 1, `thm:main` | [`DirichletPolya.counting_bound`](Solution.lean#L22-L30) | [Uniform dimension bound and scaling](HighDimPolya/HighDimension.lean) |
+| Original Corollary 2, `cor:strict-polya` · v16 Corollary 3, `cor:strict` | [`DirichletPolya.strict_polya`](Solution.lean#L34-L43) | [Strict inequality at the Weyl energy](HighDimPolya/HighDimension.lean) |
 | Spectral and heat conventions | [`DirichletPolya.spectral_data`](Solution.lean#L48-L60) | [Attainment and finite counts](HighDimPolya/StatementBridge.lean) |
 
 The [Challenge](Challenge.lean) imports only Mathlib. It realizes
@@ -97,7 +109,7 @@ G_t(z)=\frac{1}{(4\pi t)^{d/2}}\exp\!\left(-\frac{|z|^2}{4t}\right).
 ```
 
 The [heat pairing identity](HighDimPolya/FreeHeat.lean#L296-L307) shows
-that the loss in Theorem 1 has the equivalent integral formula
+that the loss in the counting bound has the equivalent integral formula
 
 ```math
 \alpha_E=1-\frac{1}{V}\int_\Omega\int_\Omega G_t(x-y)\,dy\,dx.
@@ -115,7 +127,7 @@ asks whether the leading term of Weyl’s law bounds the spectrum at every
 index. For example, the Dirichlet inequality is known for
 [Euclidean balls](https://doi.org/10.1007/s00222-023-01198-1).
 Here the dimension must be sufficiently large, but the shape is arbitrary.
-Theorem 1 also quantifies the gap using the heat lost by the particular
+The fixed-coefficient estimate also quantifies the gap using the heat lost by the particular
 set at the energy in question. Neither result gives a numerical dimension
 threshold or settles the inequality in all dimensions.
 

@@ -33,6 +33,9 @@ sources:
       the formal proof. The manuscript is private. Readers cannot independently
       verify the source attribution from this repository. The title, authors
       and theorem labels identify the version supplied for formalization.
+      In draft v16 the strict result is Corollary 3 (cor:strict).
+      The stronger uniform rate in v16 Theorem 1 (th:main) is under
+      development and is excluded from the verified main results.
 
 related_formalizations:
   - id: "HighDimPolya, privately supplied Lean development, revision 211"
